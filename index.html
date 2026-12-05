@@ -1,1137 +1,366 @@
-<!DOCTYPE html>
-<html lang="vi" data-theme="light">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#007aff" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="SUGIMOTO 作業日報" />
-  <link rel="icon" type="image/jpeg" href="" />
-  <link rel="apple-touch-icon" href="" />
-  <title>作業日報 - SUGIMOTO</title>
-  <script>
-    var APP_LOGO_SRC = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCAEAAQADASIAAhEBAxEB/8QAHQABAAEEAwEAAAAAAAAAAAAAAAgFBgcJAgMEAf/EAFIQAAEDAwIEAwQGBgUHCAsAAAEAAgMEBREGBxIhMUEIUWETIjJxCRRCUoGhI2KRksHRFRZygrEXMzlTsrPwJDRzdXaTouEYGTY3OFdldJW00//EABUBAQEAAAAAAAAAAAAAAAAAAAAB/8QAFhEBAQEAAAAAAAAAAAAAAAAAAAER/9oADAMBAAIRAxEAPwCfyIiAiIgIiICIiAiIgIiICLw1l0p6QlpPHJ9xvb5+So094rJiQxwib5M6/tQXOisx00zzl80jvm4r4JJGnLZHj5OKC9EVqQ3OthPKcuHk/mqtS3uGUhlQ32TvvdWn+SCqovgIIyDkFfUBERAREQEREBERAREQEREBERAREQEREBERAREQFRrpdTGTTUzve6Of5eg9V6brW/VaXgjOJX8h6DzVskgAuccdySUAnqSfUkrC+4XiW0Noqomt1rbLqS6RZD4qF4bDGf1pTkH1DQVjTfLeqtv9TU6R0lWPgs0bjFVVcLuF1a4Hm1rvsx/7XyUc56XlgNwAeQHLB9PI+nRBmK6eMDciqqC61WnT9thzyYYX1DsernOH+C4W7xf7mU1QHXG2aeuEXeP6u+A/vNd/BYMqKXnxDAce/QH5+RXjIIcQQQR2KCcGh/FloXUVRFQ6npKjTFW8hommd7alJ/6QAFn94Y9VnuCogqqWOppZ4p4JWh8csTg9r2noQRyI9VqjWWtmd9L7tfdY7fVvmuOmJX/p7eTl0GeskOfhd3LejvnzQbEaa61VDEQyP27Bz9lnB/uk9D8+SrlpvFvvVvFXb5xKwOMbwRh0bxyLHtPNrh3BVlWa82zUFgpL1ZqyKsoKyITQTxnIe0/4HsR2IIVna8bqHSU7txNFuAq6Zo/pWgdkxV9O37Tmj7bB9oc8fLCDOqKxtud0tObj2cz2uU09fE0Gpt0zh7WH1H3m/rD8cFXygIiICIiAiIgIiICIiAiIgIiICIiAiIgIeQyi81wkMVsneOvDgfjyQW1XVJqq58ufdzhvyCwtv7riWwaRZpq2TGOuujHe1kaecVOOTv3j7ufLiWYfQKH+7Nzkvm7d4nc4uZTy/VYQT0ZGOH3fxyfxQYrmp+wbjA6dcD+IVNnpfIdvny/iPTqFc0sHLp35Y5c/4FeCaDrkDmfkCf4FBatRTZzy6j55H8R+YVKqKTI5g8hyI5kD+IV2z03X5888ufr5H1VMqKX0xg/LB/gfyKC1Xxujdhw69COhXFViopcgjhzk9OgJ/gVTJYXRkkZLfMjmPQoJDeFfdSXT+sBt9eKk/wBE3WQmiLzyp6o/ZHk2TGMfewe5U05I45YnRSsD43gtcxwyHA8iCtU1NVz0FbDX0shjnp5GzRvb1a5p4gf2gLadaK4XTT1vuWQfrdNFUcv12B38UERdU2657cbtVjLHWzUU9FP7Wknhdhwjd7zR6jBwQeRwpH7Tb/WzVvsLBqp0NtvpwxkvwwVZ/VP2Hn7p69vJYf3+NMd04GsLRMbfGZMdfidjP4LEssHPkMHqMfw/4yg2Tggr6on7S+IarsrqfTuvZ5Kq3DEcF0PvSU46ASd3s/W6j17SppKylr6GKsoqiKop5mh8csTg5r2noQR1CDvREQEREBERAREQEREBERAREQEREBeG8A/0PLj0/wAV7l0VsXtrfNEOpacILRb8bT6hQr1ZG6PXd7hmYQW18+Qeo/SFTTUXN7bDJZtz5q/gP1W6MFTG4Do8Ya8evMA/3kGMpYgGkk8vvY5H0Kzpo/w+Wev0rT3HVNbXCrq4hK2npXtY2FrhkAkg8RwQfTosInpjkWuH4EKS22W69qv1DRafuzhRXaONsMbnn9HU8IwOE9nYHwnr2QYQ3L2YvWhw+6UT33OyA/8AOmt/SU+e0rfL9YcvksTT03YDnjoOfL08x6LYxNDDUU0lPURMlikaWPjkblrmnkQR3CiRvLtX/Um8C62mJzrDWPPAM/8ANpOvsyfL7p/DtzDBc9N6ZyPnkfxHp1Cpc9N39OvXl/Efmrrnp8gk/j25+vkfVXhtZs9et1NWmgpHOo7ZTEOr7i5mRCD0a0d5D27dzyQYks2kdQapvrLRpizVl0rnjIpqWMyHH3s9A31JGFMjQ2jvFPpHZ91CI9KzuooMUNvuD3TVjWf6sOYRGcD4Q5x8sqRGhtvdKbd6bZZdL2qKki5GWbGZah3d0j+rj+Q7AK6MDGMINXNVqHUtfrqvfrWtqG3t8xbUtq4ixweOXDw8uHAwOHHIK56eOWWIY4JmkZy0/wDHNTE3l2D0xuxbnVh4LXqKJmILpEzJfjoyYD42+R+JvY9jCK9WvV+1WrX6a1nQSQPbzjnzxRzM7PY7o5vr26EA8kFUlhBGeo8/5q/tr939Qba3FlI8yXCwPfma3udzjz1fET8LvTofzVl09TTXOETRSNEhHxdj8/5rpmgIcWFhBHVvXHy8wg2Gac1HZ9V6cpr5Yq1lXRVDcse3qD3a4dnA8iCqqoO7O7m1W3Or2x1Urn6frnhtZFzIiPQTN9R3HcfIKb0E8VTTR1EEjZIpGh7HtOQ5pGQQe4IQdiIiAiIgIiICIiAiIgIi4SyCKF0jujQSUHirbtDSSiLgdI/qQDjC+0l4oqqobTNlayoLC8QuPvFoOCR5hW3LI6ad8rzzcclR+3o11JQ7jWu2Witlo6y1MM31qN2OGWTHuZ/sgZz95BLRFhra7fCg1P7Kx6ndFQXrk1kp92KqPp913p0PbyWZQcoLVudKaW4PAGGP95v8lYu42iodcaMkt4LY6+E+2o5nfZkA6E/dcOR/A9llm4UbaykLOjxzafIq1pI3xSOjkbwuacEFBBWqpqy2XOot1wp309VTvMc0MgwWuHUH+fQr4CQQ9jiC05yORaVKzcTa6066pDVRkUV6jZww1jRyf5MkHcevUfkopVNPVW6vkpKthZLE4sOOYyDg48xkIJKbPbkP1LQ/1dvc4ddqZmYpndamMdz+u3v5jn5rImoLFb9S6arLHdIhJS1UZjf5tPZw9QcEfJQ1st3qrJqCjvFA7hqaWUSsAPJ2Oo+RGQR6qaFpudNebFR3ajdxU9VC2Zh8gRnH4dPwQQX1Bp2s07qyssNw9yelmMLnkZGM8nY7tIwVPLaaz6Ssm1VsotG1kFbbizjdVx9Z5T8b3dw7PY8wAB2Ue/ETptkV6tmp4WAfWWGknOOr2c2E/wB3Iz6LHegtxdS7c3w1llqOOlkcPrNBOSYph6js7ycP/JBsARWbt9uVpvcWyfXLNP7OqjA+s0ExAlgPqO7fJw5H06K8kBWvrvb7S+42lpLFqm3tqYDkxSt92Wnfj443/ZP5HoQQroRBrn3N2h1nsjfDVASXTTMsnDT3GJvJuejJB9h/p0P2T2HhtV7orxRtBeC7sR1afT+S2OXG20F3tc9tudJDV0dQwxzU87A9kjT1DgeRChdvR4ZLto2pqdY7Yxz1lpbmWpteS+alHUlneSMfvN/WHQMez05acuwQejx0d/IqWHht1lLe9Az6Yrpi+rszmsi4viNO7PB8+Egt+WFDWwaphrY/q1UA2To5j+//AB5rPXh1qpKTemOCnkLoKyimieO44cPGfMe71QS9REQEREBERAREQEREBU+8yFlqeB1cQ1VBUq/HFBGPOT+BQW65zWML38mtHE75DqoP6kuMt91bc7vKSZKupklLXdwXHA/AYU07yS3TVxc3qKSUj9xyhCAHxNDvujDkHCmrHU+GSFzom9Hfbi/mFIfavfqe1sp7HrKofVW/AZBch7z4h0Af3c316j1UdpIzxDi913Z47rjDLLSyHgALT8UR+F3qPIoNkVJV01dRxVdHPHPBK0PjljcHNeD3BHVdFwt0VZHxfDKB7rh/gVDjbHd676IqGxRvfX2RzszUEh96LzLPun8ipdaX1XY9YWGO7WKtbUQO5Ob0fE77r29igwRunvzaNs7hLYK2xXll8c0mm+s03BSvHaRsuSHtH6vPscKO0FzhvLHzyPExmcZHjOCXE5Lgex5qeOvtu9Kbk6Tk09qu2Nq6Z3vRyNPDLTv+/G/q135HochQH3Q2g1rsTfPrL3S3bS00nDT3SJnweTJgPgf/AOF3byQJqd9N77SZISfi6EHyPkVJ7Ye6SXDagU8j+I0VXJA30acPH+0VFmy6gpbnThzZG8RGCD0PoQpNeH+lbBoW5yxtc2OWv5NPMAiNucHy5oKnvlRx1Wz1VK5uXU9TDK0+XvcJ/Jyiu9mBz5t7OHUKWW80zYtmLsHY/SOhjGfMyN/kopeaDnZ7vd9N32nvFjrpaKthOY5oTjPmCOhB7tKlztLvvadcMhsl+9lbdQY4QzOIas+cZPR36h/DKiA6PkeEZHdq6C1zHiWN7mlpDg8HBaR0OR/ig2VZyij1sRvZPfZotF6wqg6544aKukODVAD/ADbz3kx0P2vn1kL1CAhGURBHfeLwtWXXV0dqPRtXT6dvj3F84MZ+r1JP2i1vwP8AMgYd3GearmyOxlXtvLJd9S3mnul5dGYY/qrHNhgYfiILubnHA54GAs2IgIiICIiAiIgIiICIiAqZfWl1sDgPheCqmuish+sUMsPdzeXzQWZNC2oppKd/wysdGc+RGP4qENfRyW66VNBKMPp5nwuHkWuIx+SnEQeh5FRj3z0vJZNfi/08fDR3UcZcPhEzRh7T8xh34lBjHkRhwyPJdT48N5jiYe/cLtBDugwe7UBIQeT9JDKJY38LhyEg/wACFdujNcXvSl/ZcbHVGlqhykpycx1DfIjuPzHZW06POTGOvVi87o2kZaCQOeM82+oQTs243Vse4FCIo3Cju0bczUMjufq5h+038x3V63G3UN2tdRbblRwVdJUMMU0E7A9kjT1DmnkQoUbGxXO6b3WKKl9oXU0hqZahn+qa08Qf88hv4qcPZBBvevwvXbQ1RVa02sjnrbKwGaqswJfNSt6kxd5Ix5fE0eY6Z22gslXYdmrJTXCMxVs8P1uoY7qx8nvcJ9Q3hH4LL11rhS0pjY79K/k3HYeatgkAEuIAHMk9B80GGfEPfG0ul7XYo3j2tXUGoe39SMYH7XO/JR7a4PHu8j3b/JV3c7Wf9cdy62vhcTQwH6rSA/6thPvf3jl34hWtHL0OfxQe31XxzA48QPC/z7FfGSB3J5APn2K5EEHBQdLDLBUsmp3vhnicHscw8LmOByC09jnmpx7N7gf5QNuIa2rkYbrSH6tXNbyy8Dk/HYOHP55HZQiIa8Yd+B8llHw/apk01vDTW+eTFJeG/U3nPIv6xn555f3kEz0QdEQEREBERAREQEREBERAREQEREFtXekNPWmVo/Ryc/ke4Vpat0vbtYaVqbHcRhko4o5mjLoZB8L2+o/MZCyZU08dTTOhkHI9/I+atarpZaOf2co/suHRwQQf1Npm8aP1FLaLzAY5GHMUzfgmZnk9h7j07KmNeHY4iAezux/81NPUulrHq2zOtt9oW1EXMsf8L4nfeY7qD/wVgbUvh/1Fb5XzaZrIbtTE8oJiIpgPLn7rvmCPkgxPzB8iF8c0POR7rvPzVdq9FaytshirtL3aPBxkU7n4/FuQQudDobWNymEdHpi6SE9zTuY39rsBBnrws6bZBYb3qmaHE1TOKKN36jAHOx83OH7qz9W1sVHAXvOXH4Wdysa7VUdbo7aS32SupBFcQ6SWdvEHBpc8kcx1OMK4JZpZ5TJM8vce5QfZ55Kid0srsuP5eiwVv9ueyx2d+i7LPm5Vkf8Ay2SN2DTQu+zns54/Y35qu7wbyWrbu1SW2hliqtSTsxDT/E2mBHKWXyHk3qfkobVVzrLldJ7hX1Uk9dUPMks0jsmVx6kn1QVBkoLQCct6Bw6j0K9Mcjg4N656Ed1SY5cuyzk7uw916opcj3RkdSw9vUIKzFIODn8PmOrV6WPwA15y3sR2VKim+1xenF/Ar1xy9gPUsz+YQe7HIHqD0IXpt1dJbLvSXGE4fTTsnb6Frg4f4LwRyYHE08Te4K7HEOheW8xwnI7hBscpJ2VVBDVM+GVjZB8iM/xXcqXpsEaNtId1FFDn/u2qqICIiAiIgIiICIiAiIgIiICIiAumopoqmExytDgf2j5LuRBi7VepaTQtQJdWMkobRI8NivTWl9M0no2YjnCfIuHCfvA8lU6GuorpQsrbZV09bTPGWzU0jZWEfNpIV71dHS19DNRVtNDU08zDHJDMwPY9pGC1wPIg+ShtvH4Z9S6KqanWmx9dc6WkBM1TZKGpfHJB3LoMH32/qHmO2eiCTQdjo7H4pkuOMl35rXPT797y0URgZuBdyGnGJgyRwxyxlzSV5blvdu3doTFW7g3ssIwWwyiEH9wBBsL1DqnTekra6v1Ne6G1U7RniqpQwn5N6uPoAVGzcnxXsljltO20EkYeC03uqjwR6xRH/ad0+6on1dZV19Uamvq6iqnPWWokdI8/i4krhHK6M8uYPVp6FBcc1xqq6vlrK6pknq53F8s0zi8zE9SSepXdHMOEjBLR1YerfkqFFMOD3cuZ3aerV7o5+QcXEjs8dR80Fbjmy0cTst7PHUfNexkuSOM4d1DuxVEimPF1Ace32Xr2QzciACQOrD1HqEFZjmIdgnhf09D817Ipvs4PL7PcfJUaOYcAyeKPoD3avUyXAHEct+y8dQgrUc3R3EM9ndj81WdP2+W96pt1opwRNV1UdOG/2nAH8la8cxBGSMnv9lyz54Y9Hvvm4cuqKmEmiszf0ZeOtQ8YaB58Lcu9MhBMCCJkFNHDGMMY0MaPQDC7E7IgIiICIiAiIgIiICIiAiIgIiICIiAvhGRhfUQRz348Lll3EbU6o0e2C0aqIL5G44Ke4HykA+F5++Ov2geogPftP3rS+oqqxahttRbrjSu4JqadvC5p8/Ig9iOR7LcIsb7t7LaQ3d06KS+U/wBWuUDCKK607R7amJ7frsz1YeXlg80GrFFfO5+02r9p9UG1amo808hP1S4wAmnqmju13Z3mw8x6jmrGQfWucxwc04IXrhn4nZZhr+7Ozv8AjyXjRBWYZgWkN5juwnmPUL2xzZAdxHA6PHUfNUGKfJHtHYcOj/5/zXuimPHgkNf69HIK5FMQ4dGuP7r17IpevCP7TCqHFLkFoHLuw9R6hVW2U1bdbnTW63U09ZVVEgigjgaXSPeejQB1QXJpqy3TVGpaKwWOmNVWVsoiji8ieriezQMknyC2JbeaJt+32gKHTVA72nsWl085GDPK7m55+Z5AdgAFYOwuysW2thN3vbYp9UVsYbO9h4m0rOvsmHuenE7uR5DnmdAREQEREBERAREQEREBERAREQEREBERAREQEREFE1XpLT2ttLVOndT2uC4W6pGHwyjoezmkc2uHZw5hQU3d8I2sNHVNRd9CRz6lsWS8U7G5raZvk5g/zoH3m8/MLYMmEGmyWKWnqJKeeKSKaM8L45GlrmHyIPMH5rgtsWs9pdutwGl2rNJW24TkYFUY/Zzj5Stw781hy7eCPa2slMlsu2pLZk/5tlSyZo+XGwn80EAF2xzFo4XDiYPyU56fwL6EZNxVWstRzR5+BjYWEj58JWQdLeFXZfS87Kn+rLrxUMwWy3id1SM+fByZ/wCFBBzbnanXm5txjg0xZpZaPOHXWcGOmhHrIfi/styVPHZzYTTW1NEK8ubddRyx8M90kZw8APVkTfsN9ep7nssq01LTUVJHS0lPFTwRDhjiiYGMYPIAcgF3ICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiILO3N3M0vtPt9U6u1ZUyR0cThFHFC3jlqJXZ4Y4293HB64AAJPIKJsn0iNKLsGw7WVBos9X3ZomI8+ER8Ofx/FXD9INa7rU7SaVulKyR1vorq9tWW8wx0kXDG53pkOGfNw81R9hovDJursRRbaVlisdt1c6i+r1Qq4Wx1s1RjBqIJzzec+8ADkdCMIqTu0u7ek949Bs1PpSeUNa/2NVR1IDZqSUDJY8AkdDkEciOitXxDb/U2wunbLcZdOTXuW6VT4GwsqBAI2RtDnuLiDk4IAGPxWOPCPsTuTs5q7WEusPqkNtrGRU9KynqRL9ZdG9x9twj4RwnGDz59OStX6RT/wBjNCf/AHtZ/uWIJlWe5w3rTtDeKZr2w1tPHUxh/UNe0OGfXBWGdsfElbdyPELqrbCDTlRQ/wBC+2MFe+cP+texlET8swODmcjmeXVZQ2+/90ml/wDqik/3LFCXws/6QrcH+zdP/wBxiIn5JIyKJ0kj2sY0Euc44AA7kqIu4Pj10dpzVM9o0bpep1RDTvMclydVClgeQcH2Xuuc8frEAHtkc1f/AIxtZ1ejvCtd22+Z0NXeZorQyRjsOa2XJkI/uNePxWMvCJ4e9CTbJU24Wt9PW69XC98b6ZlxibLFS0rXFjeFjuQc7BJceeOEDHcrL+xniW0Xvc2ot9DBUWa/0zPay2mre17nR5wZInjk9oJGeQIyMjus1HooWWrwyal0X47rNrHbmnpYNCx1H12WSOrZ/wAjY6NzZabgzxEEn3eRGHdfdU0+wREebZ4qLZcvF7UbJN0vURxx1UtvZdzUg8VRHGXkGLh5MJBaDxZ74Uhs+7la2tL/AOlmn/7V1v8AupFslHwD5IMFaV8Slr1L4sr5sodPzUj7eZoqe5OqA4VEsIBkaY8e6ME4OTnhOcLJG5uvaDbLaa966uVO6pgtdOZhTscGumeSGsYCenE5wGey1v6g1Y7Q30kd21VxlkVFrB5nIOP0L3+zkH7rypLePrVv9G7HWTScEgEl6uYleAesMDeM/hxuj/Yis37Gbsw7z7Q02tI7Q+0yOqJaSakdN7UMfGcEtfgZBBB6Dqq1uPuVpParQtRqvV9caaiicI44428ctRIfhjjb9pxwfQAEkgBYU8CX/wAKI/66rP8AFiwv41btctceJ3R+09DUOZBEyBgZ1AqKuXh4yO+GBv7T5oYvq3/SEaLn1CynuOgL9RW1zwDWMqYpnsbn4jEMfsDifmpaad1FZdWaWodR6duENwtddEJ6aqhOWyMPfzB7EHmCCCo87jeEbao+Hq4WfTGmqeivttoHz0d3bn6zNNGwu/Suz74eQQQeQzyxgKzfo+9Z1Vx2/wBTaJq5nPjtdVFW0jXHPBHODxtHpxsJ/vFEXRvL4zLdtNu5X6Di0JV3iagZE6eqdXNp2l0jA8BreBxIAcOfnnyVg/8ArEqb/wCVM/8A+Xb/APyUtdRbX7datuwuup9D2C8VwYI/rNdQxyycI6N4iMkBQK2G0ZpK9/SA6t0xeNNWuustPJdBDbqina+CMMnAZwsIwOEch5IqWPh68R1v36/p2GHTFTY6q0+xc9j6ltQyRsnFghwaMEFh5EK/9zNz9JbTaEm1Vq+tdBStcIoYYm8c1TKekcbe7jgnyABJICqumNF6R0XSTUuktNWqyQzuD5WW+lZAJHDkC7hAz+Kgv4xq26bieLjSO0tFUOZDCymp2N7Nnq5PekI8xGGfn5oi/rZ9IPoqp1Aymuugr9b7a5/Ca1lRFO9jfvOiGOXoCT81LaxX206m05RX+xV8Nfba6FtRTVMJy2RjhkEfy6joVHLdXwl7Wf8Ao63Kg0lpmnt19tFA+porpGT9YnkiZxETO+2H8JBz0JGMYVtfR/a0qbttVqHRtVM57bNWMqaVrjksiqGklo9A9jj/AHiiphoiIgiIgIiICIiDD2+O8G0+gobfo3c6mlr6bUjXQvpG0vt42w8Qa6SXJGGguHMZPLI6KM+8XgdqbZS1Gq9nLq+qpommp/oWsl/TMAHFmnn+16Ndg+TisreM7Y697naJtuqtI0b6692JsjZKCMZfVUz8FwZ5vaWghvcEgc8KNdB4vd8LTtnHt2LPSPr4af6gy5T0UxrmsDeAAszgvA5cRb25glFSD8Em9OodfaXu+h9WV01xuFiZHNS1054pZaZ5LeCRx5ucxwwCeeCAeitz6RQH+pehXAchW1gP/ct/kq74H9m9S6G09etcatt1Rbau9sip6OiqWlkradhLjI9p5tL3OGAeeG57rIHiz2guu7Wxwg05B9YvtnqRcKOmyAagcJbJEM8uItOR5loHdBlTbuRkm0GlZGODmus9GQR3HsWKE3hTIn+kC3AniIdHwXM8Q6YNa3CsPTnir3v2/wBs2bXx2KBlXQxGipKuuoZhW0rByDeDIDnN6NJHLA6rP/gl2Y1No233ncbWdDUUNwvkTIKOmqgWziDiMj5ZGnm0vdw4B54bk9UFR8fVFPP4cbTVxgmOmv0Bkx2DopWgn8SP2qm23bW9b4/RyaA03o/UdPaqunjhkkM73timMJkjfE8s5jmeIciMgKQ+7e3tHuls5fND1kjYf6QgxBUEZ9jM0h0b/kHAZ9MrXzo3d7fDwqVN029ueloJqb6w6VlLdIZTEyQ8jJTysIDmOwDjmPkcoOzZrSmptqvpDNPaFut5bPWUtU6CqfRTyGGVklK6Th97BIwRyI6hbNx8IWuDYan3N3g8btt3du2mJoqaOpNTcK6KlfT0kTW07omNYX/E4+6MAknmStj/AEb8kK1s6Y/0s0//AGrrP91Itkw+AfJa6NMWS7j6WiqDrZVjg1FV1jiYnACEwvIkzjHCQRg+q2Lj4PwRGqbc6wuv/iV3yjY3MtC2vuLCOo9lUQkn90uVd13rc723m0VTpDPFpfbaepqu4bWCIiQn14jH+Sv7R2kLjqD6QTeayT22o9jXW67wOc+IhobOGCM5Ix72QR5rHuwWh7y/ZbfK9S2msE9Lpp9pa10Lg4ykl8rQCMlwETcgeaKlR4Ehjwogf/Wqz/FiwZv5I21fShaYuVb7lM6rs0oe7pw8fBn5ZBWePAzS1NN4UIHVFPLCJrvWSx+0aW8bOJo4hnqMg8/RWx42Nkr/AK0tdr3I0ZQT1t1s0ToK2lpQTM+n4uNskYHNzo3ZJA54dkdEEqNQ1cFBpC6V1U4Ngp6SaWRzuga1jiSfwCgv9HjTzS6011cGtPsBRUsZ8uJ0kjgP2ArHmofFLvhuDth/krNmjfV1kQoquroaKY11YzoWFnMNLujiBz59MqYfhO2cuG0Wy7otQwCDUN5n+vV0IId9XAbwxwkjkS1uScd3EdkRns9Fr58OX+ks1p/0t4/34WwU9FAbw7Wq5Q/SVa7dNQVMbad91dK50ZAYHzt4STjvnl5oJ9LXzu3NHZfpYdO3K4O9nTSV9qkD38gGujEYP7y2DKHnjZ2S1DqqC1bo6KoaisuVohNPX01I0mcwtdxxzRtHNxY4uyBzwQR0QSo1dWU9v29vlfVva2Cnt9RLI53QNbG4n/BQo+jtpp3XXXldwuEAgoos9uImV2PnhYy1R4oN79ztthtUbHE+qrWNo6yot1FMa2ubkDgLeYYXY97AGefQEqZnhW2ertoNkm0d9iZHqC7T/X7hG0g+wJaGxw5HUtaOfbiLkVnNEREEREBERAREQOq6fqtMaj6wYI/bYx7ThHF+3qu5EHwABfURB1Opqd87Znwxukb8Ly0Fw+R6rtAwERAXVLTU87Q2eGOVoOQJGhwB/FdqIOLWNaAGgADkAOgXI8xhEQcBDEJTKI2+0I4S/HMjyz5LnjlhEQcBDGJHPDGhzgAXAczjplGwxMDgxjW8RLjgYyT1J9VzRBxjjZFGGRsaxrRgNaMAfguRGURB1Npadk7p2wxtld8UgaA4/M9V2gYGAiIHULrbDEyZ0rY2te/HE4AAux0ye67EQEIyiIOptNTsndMyGNsjvie1oDj8z1XaBhEQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQf//Z";
-    // Logo dự phòng: nếu thiếu file ảnh thì hiện biểu tượng này thay vì ảnh vỡ
-    var FALLBACK_LOGO = 'data:image/svg+xml;utf8,' + encodeURIComponent(
-      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#007aff"/>' +
-      '<text x="32" y="43" font-size="34" text-anchor="middle" fill="#fff" font-family="sans-serif">作</text></svg>');
-    function logoFallback(img) { img.onerror = null; img.src = FALLBACK_LOGO; }
-  </script>
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
-  <style>
-    :root {
-      --bg: #f2f2f7; --card: #ffffff; --text: #111827; --muted: #6b7280; --border: #e5e7eb;
-      --primary: #007aff; --primary-text: #ffffff; --danger: #ef4444; --success: #16a34a;
-      --tag-bg: #f3f4f6; --tag-active: #dbeafe; --tag-active-border: #2563eb; --drawer-bg: #ffffff;
-      --shadow: 0 2px 10px rgba(0,0,0,0.06);
+/**
+ * 作業日報 - Backend (Google Apps Script)
+ *
+ * CÀI ĐẶT (làm một lần):
+ * 1. Tạo một Google Sheet mới -> Tiện ích mở rộng (Extensions) -> Apps Script -> dán toàn bộ file này.
+ * 2. Chạy hàm setup() một lần (cho phép quyền khi được hỏi). Hàm này tạo 2 sheet "Reports", "Members"
+ *    và tự sinh SESSION_SECRET.
+ * 3. Project Settings -> Script properties, thêm:
+ *      CLIENT_ID       = Google OAuth Client ID của bạn (xxxx.apps.googleusercontent.com)
+ *      ADMIN_EMAILS    = email các Admin gốc, cách nhau bằng dấu phẩy (vd: a@gmail.com,b@gmail.com)
+ *      ALLOWED_DOMAINS = (tùy chọn) tên miền email công ty được tự vào làm Nhân viên (vd: sugimoto.co.jp)
+ *    Người ngoài tên miền chỉ vào được nếu Admin đã thêm email của họ ở trang "Phân quyền".
+ * 4. Deploy -> New deployment -> loại Web app:
+ *      Execute as: Me   |   Who has access: Anyone
+ *    Copy URL (kết thúc bằng /exec) dán vào CONFIG.SCRIPT_URL trong index.html.
+ *    Mỗi lần sửa code này phải Deploy -> Manage deployments -> Edit -> New version.
+ */
+
+const SHEET_REPORTS = 'Reports';
+const SHEET_MEMBERS = 'Members';
+const REPORT_COLS = ['id', 'uid', 'name', 'email', 'date', 'site', 'weather', 'workType',
+  'start', 'end', 'breakTime', 'workHours', 'overtime', 'task', 'tools', 'safety', 'memo', 'updatedAt', 'health', 'healthNote'];
+const MEMBER_COLS = ['email', 'name', 'role', 'lastSeen'];
+const ROLES = ['employee', 'manager', 'admin'];
+const WEATHERS = ['晴', '曇', '雨', '雪'];
+const WORK_TYPES = ['出勤日', '休日出勤'];
+const SESSION_DAYS = 30;
+const STANDARD_MIN = 8 * 60;
+
+/* ---------- Setup ---------- */
+function setup() {
+  const ss = SpreadsheetApp.getActive();
+  ensureSheet_(ss, SHEET_REPORTS, REPORT_COLS);
+  ensureSheet_(ss, SHEET_MEMBERS, MEMBER_COLS);
+  const p = PropertiesService.getScriptProperties();
+  if (!p.getProperty('SESSION_SECRET')) {
+    p.setProperty('SESSION_SECRET', Utilities.getUuid() + Utilities.getUuid());
+  }
+  Logger.log('Xong. Hãy thêm CLIENT_ID và ADMIN_EMAILS trong Script properties.');
+}
+
+function ensureSheet_(ss, name, cols) {
+  const sh = ss.getSheetByName(name) || ss.insertSheet(name);
+  sh.getRange(1, 1, sh.getMaxRows(), cols.length).setNumberFormat('@'); // lưu mọi thứ dạng text
+  sh.getRange(1, 1, 1, cols.length).setValues([cols]).setFontWeight('bold');
+  sh.setFrozenRows(1);
+}
+
+/* ---------- Entry points ---------- */
+function doGet() {
+  return json_({ ok: true, service: 'nippo' });
+}
+
+function doPost(e) {
+  let out;
+  try {
+    const req = JSON.parse((e.postData && e.postData.contents) || '{}');
+    out = route_(req);
+  } catch (err) {
+    if (typeof err === 'string') {
+      out = { ok: false, error: err };
+    } else {
+      console.error(err);
+      out = { ok: false, error: 'server' };
     }
-    [data-theme="dark"] {
-      --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8; --border: #334155;
-      --primary: #3b82f6; --primary-text: #ffffff; --danger: #f87171; --success: #22c55e;
-      --tag-bg: #0f172a; --tag-active: #1e3a8a; --tag-active-border: #60a5fa; --drawer-bg: #1e293b;
-      --shadow: 0 2px 12px rgba(0,0,0,0.35);
+  }
+  return json_(out);
+}
+
+function json_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+
+function route_(req) {
+  if (req.action === 'login') return login_(req);
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const user = userFromToken_(req.token);
+    switch (req.action) {
+      case 'getState': return stateFor_(user);
+      case 'upsertReport': upsertReport_(user, req.entry); return { ok: true };
+      case 'deleteReport': deleteReport_(user, req.id); return { ok: true };
+      case 'setRole': setRole_(user, req.uid, req.role); return { ok: true };
+      case 'addMember': addMember_(user, req.email, req.role); return { ok: true };
+      case 'removeMember': removeMember_(user, req.uid); return { ok: true };
+      default: throw 'bad_request';
     }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif; background: var(--bg); color: var(--text); line-height: 1.45; }
-    .topbar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: var(--card); border-bottom: 1px solid var(--border); box-shadow: var(--shadow); }
-    .menu-btn { display: flex; align-items: center; gap: 8px; background: var(--tag-bg); border: 1px solid var(--border); color: var(--text); border-radius: 999px; padding: 5px 12px 5px 5px; font-weight: 600; font-size: 14px; cursor: pointer; }
-    .avatar { width: 32px; height: 32px; border-radius: 50%; background: #ffffff; border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; }
-    .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .app-hero-logo { width: 112px; height: 112px; border-radius: 24px; object-fit: cover; background: #ffffff; border: 1px solid var(--border); box-shadow: var(--shadow); margin: 0 auto 14px; display: block; }
-    .top-title { font-weight: 700; font-size: 16px; }
-    .container { max-width: 640px; margin: 0 auto; padding: 14px 14px 48px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px; box-shadow: var(--shadow); }
-    .label { display: block; font-weight: 700; font-size: 14px; margin-bottom: 6px; }
-    .hint { font-size: 12px; color: var(--muted); margin-top: 4px; }
-    input, select, textarea { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 16px; }
-    textarea { min-height: 70px; resize: vertical; }
-    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .pill-group { display: flex; flex-wrap: wrap; gap: 8px; }
-    .pill { padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--tag-bg); color: var(--text); font-size: 13px; font-weight: 600; cursor: pointer; }
-    .pill.active { background: var(--tag-active); border-color: var(--tag-active-border); color: var(--primary); }
-    .btn { width: 100%; padding: 13px 16px; border: none; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; }
-    .btn:disabled { opacity: .6; cursor: default; }
-    .btn-sm { width: auto; padding: 6px 10px; border-radius: 8px; font-size: 12px; }
-    .btn-primary { background: var(--primary); color: var(--primary-text); }
-    .btn-secondary { background: var(--tag-bg); color: var(--text); border: 1px solid var(--border); }
-    .btn-success { background: var(--success); color: #fff; }
-    .btn-danger { background: var(--danger); color: #fff; }
-    .check-item { display: flex; align-items: center; gap: 8px; padding: 6px 0; font-size: 14px; }
-    .check-item input { width: auto; transform: scale(1.15); }
-    details summary { cursor: pointer; font-weight: 700; font-size: 13px; color: var(--muted); }
-    .drawer-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 40; }
-    .drawer-backdrop.open { display: block; }
-    .drawer { position: fixed; top: 0; left: -290px; width: 280px; height: 100%; background: var(--drawer-bg); border-right: 1px solid var(--border); z-index: 50; padding: 18px 14px; transition: left 0.22s ease; display: flex; flex-direction: column; gap: 8px; }
-    .drawer.open { left: 0; }
-    .drawer-user { display: flex; align-items: center; gap: 10px; padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 6px; }
-    .drawer-item { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 12px; border-radius: 10px; border: none; background: transparent; color: var(--text); font-size: 15px; font-weight: 600; cursor: pointer; }
-    .drawer-item.active { background: var(--tag-active); color: var(--primary); }
-    .cal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
-    .cal-dow { font-size: 12px; font-weight: 700; color: var(--muted); padding: 4px 0; }
-    .cal-day { min-height: 75px; border: 1px solid var(--border); border-radius: 8px; padding: 4px; background: var(--bg); cursor: pointer; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; }
-    .cal-day.empty { background: transparent; border-color: transparent; cursor: default; }
-    .cal-day.today { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
-    .cal-num { font-size: 12px; font-weight: 700; }
-    .event-chip { width: 100%; font-size: 10px; padding: 2px 4px; border-radius: 4px; background: var(--primary); color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .event-chip.holiday { background: #d97706; }
-    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #111827; color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 14px; z-index: 60; display: none; max-width: 90%; text-align: center; }
-    .badge { display: inline-block; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 700; text-transform: uppercase; }
-    .badge-admin { background: #fee2e2; color: #dc2626; }
-    .badge-manager { background: #ffedd5; color: #c2410c; }
-    .hidden { display: none !important; }
-  </style>
-</head>
-<body>
-  <div id="loginScreen" class="container" style="padding-top: 40px;">
-    <div class="card" style="text-align: center; padding: 24px 18px;">
-      <img data-logo alt="SUGIMOTO Logo" class="app-hero-logo" onerror="logoFallback(this)" />
-      <h2 style="margin: 0 0 8px;">作業日報 (スギモト株式会社)</h2>
-      <p class="hint" id="loginSubtitle" style="margin-bottom: 18px;">Đăng nhập bằng tài khoản Google để chấm công.</p>
+  } finally {
+    lock.releaseLock();
+  }
+}
 
-      <div id="googleBtnWrap" style="display: flex; justify-content: center; margin-bottom: 14px; min-height: 44px;"></div>
+/* ---------- Auth ---------- */
+function prop_(k) { return PropertiesService.getScriptProperties().getProperty(k) || ''; }
+function list_(k) {
+  return prop_(k).split(',').map(function (s) { return s.trim().toLowerCase(); }).filter(Boolean);
+}
+function isRoot_(email) { return list_('ADMIN_EMAILS').indexOf(email) >= 0; }
+function domainAllowed_(email) {
+  const d = email.split('@')[1] || '';
+  return list_('ALLOWED_DOMAINS').indexOf(d) >= 0;
+}
 
-      <div id="demoLoginWrap" class="hidden" style="display: flex; flex-direction: column; gap: 8px; margin-top: 10px;">
-        <button type="button" class="btn btn-secondary" onclick="demoLogin('admin', 'Admin (Demo)', 'admin@demo.local')">Đăng nhập Demo (Admin)</button>
-        <button type="button" class="btn btn-secondary" onclick="demoLogin('manager', 'Quản lý (Demo)', 'manager@demo.local')">Đăng nhập Demo (Quản lý)</button>
-        <button type="button" class="btn btn-secondary" onclick="demoLogin('employee', 'Nhân viên (Demo)', 'staff@demo.local')">Đăng nhập Demo (Nhân viên)</button>
-      </div>
+function login_(req) {
+  if (!req.idToken) throw 'auth';
+  const res = UrlFetchApp.fetch(
+    'https://oauth2.googleapis.com/tokeninfo?id_token=' + encodeURIComponent(req.idToken),
+    { muteHttpExceptions: true });
+  if (res.getResponseCode() !== 200) throw 'auth';
+  const p = JSON.parse(res.getContentText());
+  const issOk = p.iss === 'accounts.google.com' || p.iss === 'https://accounts.google.com';
+  const verified = p.email_verified === true || p.email_verified === 'true';
+  if (!issOk || !verified || p.aud !== prop_('CLIENT_ID') || Number(p.exp) * 1000 < Date.now()) throw 'auth';
 
-      <div id="loginStatus" class="hint" style="font-weight: 600; margin-top: 12px;"></div>
+  const email = String(p.email).toLowerCase();
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const user = resolveMember_(email, p.name || '', true);
+    const exp = Date.now() + SESSION_DAYS * 86400000;
+    const state = stateFor_(user);
+    state.token = makeToken_(email, exp);
+    state.exp = exp;
+    return state;
+  } finally {
+    lock.releaseLock();
+  }
+}
 
-      <details id="loginCfg" class="hidden" style="margin-top: 14px; text-align: left;">
-        <summary>Cấu hình kết nối (chỉ làm một lần)</summary>
-        <label class="label" style="margin-top: 10px;">Google Apps Script Web App URL</label>
-        <input type="url" id="lcfgScriptUrl" placeholder="https://script.google.com/macros/s/.../exec" />
-        <label class="label" style="margin-top: 10px;">Google OAuth Client ID</label>
-        <input type="text" id="lcfgClientId" placeholder="xxxx.apps.googleusercontent.com" />
-        <button type="button" class="btn btn-secondary" style="margin-top: 12px;" onclick="saveConfig('login')">Lưu cấu hình</button>
-      </details>
-    </div>
-  </div>
+function resolveMember_(email, name, touch) {
+  const sh = SpreadsheetApp.getActive().getSheetByName(SHEET_MEMBERS);
+  const rows = sh.getDataRange().getValues();
+  let idx = -1;
+  for (let i = 1; i < rows.length; i++) {
+    if (String(rows[i][0]).toLowerCase() === email) { idx = i; break; }
+  }
+  const root = isRoot_(email);
+  if (idx >= 0 && String(rows[idx][2]) === 'blocked' && !root) throw 'not_allowed';
+  let role;
+  if (idx >= 0) {
+    role = String(rows[idx][2]);
+    if (ROLES.indexOf(role) < 0) role = 'employee';
+  } else if (root || domainAllowed_(email)) {
+    role = 'employee';
+  } else {
+    throw 'not_allowed';
+  }
+  const storedRole = role; // quyền lưu trong Sheet; quyền admin gốc chỉ lấy từ ADMIN_EMAILS
+  if (root) role = 'admin';
 
-  <div id="appScreen" class="hidden">
-    <div class="topbar">
-      <button class="menu-btn" onclick="toggleDrawer(true)">
-        <span id="topAvatar" class="avatar"><img data-logo alt="SUGIMOTO" onerror="logoFallback(this)" /></span>
-        <span id="topMenuLabel">Menu</span>
-      </button>
-      <div class="top-title" id="topPageTitle">Làm báo cáo hôm nay</div>
-      <div style="width: 60px;"></div>
-    </div>
+  const now = new Date().toISOString();
+  if (idx < 0) {
+    const r = sh.getRange(sh.getLastRow() + 1, 1, 1, MEMBER_COLS.length);
+    r.setNumberFormat('@').setValues([[email, safeText_(name), storedRole, now]]);
+    rows.push([email, name, storedRole, now]);
+    idx = rows.length - 1;
+  } else if (touch) {
+    const cur = rows[idx];
+    const newName = name || String(cur[1]);
+    sh.getRange(idx + 1, 1, 1, MEMBER_COLS.length).setNumberFormat('@').setValues([[email, safeText_(newName), storedRole, now]]);
+    rows[idx][1] = newName;
+  }
+  return { uid: email, email: email, name: String(rows[idx][1] || name || email.split('@')[0]),
+    role: role, isAdmin: role === 'admin', root: root };
+}
 
-    <div id="drawerBackdrop" class="drawer-backdrop" onclick="toggleDrawer(false)"></div>
-    <aside id="drawer" class="drawer">
-      <div class="drawer-user">
-        <span id="drawerAvatar" class="avatar"><img data-logo alt="SUGIMOTO" onerror="logoFallback(this)" /></span>
-        <div style="min-width:0;">
-          <div id="drawerName" style="font-weight: 700; font-size: 14px;">User</div>
-          <div id="drawerEmail" class="hint" style="margin: 0; overflow:hidden; text-overflow:ellipsis;">user@example.com</div>
-          <div id="drawerRoleBadge" style="margin-top: 4px;"></div>
-        </div>
-      </div>
-      <button class="drawer-item active" id="navReport" onclick="switchPage('report')">📝 Chấm công hôm nay</button>
-      <button class="drawer-item" id="navCalendar" onclick="switchPage('calendar')">📅 Lịch làm việc</button>
-      <button class="drawer-item hidden" id="navAdmin" onclick="switchPage('admin')">👑 Quản lý chấm công</button>
-      <button class="drawer-item hidden" id="navUsers" onclick="switchPage('users')">👥 Phân quyền Admin</button>
-      <button class="drawer-item" id="navSettings" onclick="switchPage('settings')">⚙️ Cài đặt</button>
-    </aside>
+function secret_() { return prop_('SESSION_SECRET'); }
+function sign_(s) {
+  return Utilities.base64EncodeWebSafe(Utilities.computeHmacSha256Signature(s, secret_()));
+}
+function makeToken_(email, exp) {
+  const payload = Utilities.base64EncodeWebSafe(JSON.stringify({ e: email, x: exp }));
+  return payload + '.' + sign_(payload);
+}
+function userFromToken_(token) {
+  if (!token || !secret_()) throw 'auth';
+  const parts = String(token).split('.');
+  if (parts.length !== 2) throw 'auth';
+  const expected = sign_(parts[0]);
+  let diff = expected.length ^ parts[1].length;
+  for (let i = 0; i < expected.length && i < parts[1].length; i++) {
+    diff |= expected.charCodeAt(i) ^ parts[1].charCodeAt(i);
+  }
+  if (diff !== 0) throw 'auth';
+  let p;
+  try {
+    p = JSON.parse(Utilities.newBlob(Utilities.base64DecodeWebSafe(parts[0])).getDataAsString());
+  } catch (e) { throw 'auth'; }
+  if (!p.e || !p.x || p.x < Date.now()) throw 'auth';
+  try {
+    return resolveMember_(String(p.e).toLowerCase(), '', false);
+  } catch (e) { throw 'auth'; }
+}
 
-    <main class="container">
-      <section id="pageReport">
-        <form id="reportForm" onsubmit="submitReport(event)">
-          <div class="card">
-            <div>
-              <label class="label" id="lblDate">Ngày (日付)</label>
-              <input type="date" id="fDate" required />
-            </div>
-            <div style="margin-top: 10px;">
-              <label class="label" id="lblSite">Tên công trình (現場名)</label>
-              <input type="text" id="fSite" placeholder="VD: 桑名現場" required />
-            </div>
-          </div>
+/* ---------- Reports ---------- */
+function reportSheet_() { return SpreadsheetApp.getActive().getSheetByName(SHEET_REPORTS); }
 
-          <div class="card">
-            <label class="label" id="lblWeather">Thời tiết (天候)</label>
-            <div class="pill-group" id="weatherGroup"></div>
-            <label class="label" id="lblWorkType" style="margin-top: 12px;">Phân loại đi làm (出勤の区分)</label>
-            <div class="pill-group" id="workTypeGroup"></div>
-          </div>
+function cell_(v) {
+  if (v instanceof Date) return Utilities.formatDate(v, Session.getScriptTimeZone(), 'yyyy-MM-dd');
+  return String(v == null ? '' : v);
+}
 
-          <div class="card">
-            <div class="row-2">
-              <div>
-                <label class="label" id="lblStart">Giờ bắt đầu</label>
-                <input type="time" id="fStart" value="08:00" required onchange="calculateHours()" />
-              </div>
-              <div>
-                <label class="label" id="lblEnd">Giờ kết thúc</label>
-                <input type="time" id="fEnd" value="17:00" required onchange="calculateHours()" />
-              </div>
-            </div>
-            <div style="margin-top: 10px;">
-              <label class="label" id="lblBreak">Thời gian nghỉ (休憩時間)</label>
-              <select id="fBreak" onchange="calculateHours()">
-                <option value="0">Không nghỉ (0 phút)</option>
-                <option value="30">Nghỉ 30 phút</option>
-                <option value="60" selected>Nghỉ 1 tiếng (60 phút)</option>
-                <option value="90">Nghỉ 1.5 tiếng (90 phút)</option>
-                <option value="120">Nghỉ 2 tiếng (120 phút)</option>
-              </select>
-            </div>
-            <div class="hint" id="calcSummary" style="font-weight: 600; color: var(--primary);"></div>
-          </div>
+function readReports_() {
+  const rows = reportSheet_().getDataRange().getValues();
+  const out = [];
+  for (let i = 1; i < rows.length; i++) {
+    const o = {};
+    REPORT_COLS.forEach(function (c, j) { o[c] = cell_(rows[i][j]); });
+    if (o.id) out.push(o);
+  }
+  return out;
+}
 
-          <div class="card">
-            <label class="label" id="lblTask">Nội dung công việc hôm nay (今日の作業内容)</label>
-            <div class="pill-group" id="taskPresets" style="margin-bottom: 8px;"></div>
-            <input type="text" id="fTask" placeholder="VD: 足場組立 / Dựng giàn giáo" required />
-            <label class="label" id="lblTools" style="margin-top: 12px;">Máy móc / dụng cụ (使用した機械・工具)</label>
-            <input type="text" id="fTools" placeholder="VD: インパクト / 吊り具" />
-          </div>
+function entryFromRow_(r) {
+  let safety = [];
+  try { safety = JSON.parse(r.safety || '[]'); } catch (e) {}
+  return { id: r.id, date: r.date, site: r.site, weather: r.weather, workType: r.workType,
+    start: r.start, end: r.end, breakTime: r.breakTime, workHours: r.workHours, overtime: r.overtime,
+    task: r.task, tools: r.tools, safety: safety, memo: r.memo,
+    health: r.health, healthNote: r.healthNote };
+}
 
-          <div class="card">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-              <label class="label" id="lblSafety" style="margin: 0;">Xác nhận an toàn (安全確認)</label>
-              <button type="button" class="pill" onclick="checkAllSafety(true)" id="btnCheckAll">Chọn tất cả</button>
-            </div>
-            <div id="safetyList"></div>
-          </div>
-
-          <div class="card">
-            <label class="label" id="lblMemo">ヒヤリハット・明日の予定 (Tùy chọn)</label>
-            <textarea id="fMemo" placeholder="特になし"></textarea>
-          </div>
-
-          <button type="submit" class="btn btn-primary" id="btnSubmit">Gửi chấm công (送信)</button>
-        </form>
-      </section>
-
-      <section id="pageCalendar" class="hidden">
-        <div class="card">
-          <div class="cal-header">
-            <button class="pill" onclick="changeMonth(-1)">◀ Tháng trước</button>
-            <strong id="calMonthTitle"></strong>
-            <button class="pill" onclick="changeMonth(1)">Tháng sau ▶</button>
-          </div>
-          <div class="hint" style="margin-bottom: 8px;">Chạm vào ngày để xem chi tiết.</div>
-          <div class="cal-grid" id="calGrid"></div>
-        </div>
-        <div id="dayDetailCard" class="card hidden">
-          <strong id="selectedDateTitle"></strong>
-          <div id="dayReportsList" style="margin-top: 10px;"></div>
-        </div>
-      </section>
-
-      <section id="pageAdmin" class="hidden">
-        <div class="card">
-          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;">
-            <h3 style="margin: 0;">📋 Bảng chấm công toàn công ty</h3>
-            <button type="button" class="btn btn-success btn-sm" id="btnExportCsv" onclick="exportAdminCSV()">📥 Xuất CSV / Excel</button>
-          </div>
-          <input type="text" id="adminSearch" placeholder="Tìm kiếm theo tên..." onkeyup="renderAdminTable()" style="margin-bottom: 10px;">
-          <div id="adminTableContainer" style="overflow-x: auto;"></div>
-        </div>
-      </section>
-
-      <section id="pageUsers" class="hidden">
-        <div class="card">
-          <h3>👑 Phân quyền Quản lý (Admin)</h3>
-          <div id="userPermissionsList"></div>
-        </div>
-      </section>
-
-      <section id="pageSettings" class="hidden">
-        <div class="card">
-          <label class="label">Tài khoản đăng nhập</label>
-          <p id="settingsAccountInfo" class="hint" style="margin-bottom: 10px;"></p>
-          <button type="button" class="btn btn-secondary" onclick="signOut()">Đăng xuất</button>
-        </div>
-
-        <div class="card">
-          <label class="label">Ngôn ngữ (言語 / Language)</label>
-          <select id="selLang" onchange="setLanguage(this.value)">
-            <option value="vi">Tiếng Việt</option>
-            <option value="ja">日本語 (Tiếng Nhật)</option>
-            <option value="en">English (Tiếng Anh)</option>
-          </select>
-          <label class="label" style="margin-top: 12px;">Chế độ giao diện</label>
-          <div class="pill-group">
-            <button type="button" class="pill" id="btnLight" onclick="setTheme('light')">☀️ Sáng (Light)</button>
-            <button type="button" class="pill" id="btnDark" onclick="setTheme('dark')">🌙 Tối (Dark)</button>
-          </div>
-        </div>
-
-        <div class="card hidden" id="cfgCard">
-          <label class="label">Google Apps Script Web App URL</label>
-          <input type="url" id="cfgScriptUrl" placeholder="https://script.google.com/macros/s/.../exec" />
-          <label class="label" style="margin-top: 10px;">Google OAuth Client ID (tùy chọn)</label>
-          <input type="text" id="cfgClientId" placeholder="xxxx.apps.googleusercontent.com" />
-          <button class="btn btn-secondary" style="margin-top: 12px;" onclick="saveConfig('settings')">Lưu cấu hình</button>
-        </div>
-      </section>
-    </main>
-  </div>
-
-  <div id="toast" class="toast"></div>
-
-  <script>
-    /* ====================== CẤU HÌNH ======================
-       Điền hai giá trị này để mọi nhân viên dùng được ngay, không phải nhập tay.
-       (Client ID và URL Web App không phải là bí mật.)
-       ALLOW_DEMO: chỉ bật khi muốn thử giao diện. Chế độ demo KHÔNG kết nối server. */
-    const CONFIG = {
-      GOOGLE_CLIENT_ID: "578428229808-12f90dursq7anjdqo761l9bhf9ej2cp6.apps.googleusercontent.com",
-      SCRIPT_URL: "https://script.google.com/macros/s/AKfycbzMkS8nH74rZfD4xTB2JQEgGvhCcNU0oc68O0Dlbdk3-wwOJOppgCmIrkgqg2NVardp/exec",
-      ALLOW_DEMO: false
-    };
-
-    const STANDARD_WORK_MINUTES = 8 * 60;
-
-    function lsGet(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
-    function lsSet(key, value) { try { localStorage.setItem(key, value); } catch (e) {} }
-    function lsDel(key) { try { localStorage.removeItem(key); } catch (e) {} }
-    function lsJson(key, fallback) { try { const v = lsGet(key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; } }
-
-    let state = {
-      token: null, demo: false,
-      uid: null, myName: "", myEmail: "", role: "employee", isAdmin: false, user: null,
-      serverDocs: {}, docs: {}, members: {}, outbox: [],
-      calYear: new Date().getFullYear(), calMonth: new Date().getMonth(),
-      selectedDate: todayStr(),
-      lang: lsGet("app_lang") || "vi",
-      theme: lsGet("app_theme") || "light",
-      scriptUrl: lsGet("app_script_url") || "",
-      clientId: lsGet("app_client_id") || "",
-      page: "report", weather: "晴", workType: "出勤日"
-    };
-
-    function cfgScriptUrl() { return CONFIG.SCRIPT_URL || state.scriptUrl; }
-    function cfgClientId() { return CONFIG.GOOGLE_CLIENT_ID || state.clientId; }
-
-    function todayStr() {
-      const d = new Date();
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+function stateFor_(user) {
+  const docs = {};
+  readReports_().forEach(function (r) {
+    if (user.role === 'employee' && r.uid !== user.uid) return;
+    if (!docs[r.uid]) docs[r.uid] = { name: r.name, entries: [] };
+    docs[r.uid].entries.push(entryFromRow_(r));
+  });
+  const out = {
+    ok: true,
+    me: { uid: user.uid, name: user.name, email: user.email, role: user.role, isAdmin: user.isAdmin },
+    docs: docs,
+    members: {}
+  };
+  if (user.isAdmin) {
+    const rows = SpreadsheetApp.getActive().getSheetByName(SHEET_MEMBERS).getDataRange().getValues();
+    for (let i = 1; i < rows.length; i++) {
+      const email = String(rows[i][0]).toLowerCase();
+      if (!email) continue;
+      if (String(rows[i][2]) === 'blocked' && !isRoot_(email)) continue;
+      out.members[email] = { name: String(rows[i][1] || ''), email: email,
+        role: isRoot_(email) ? 'admin' : String(rows[i][2]), root: isRoot_(email) };
     }
-    function num1(x) { return (parseFloat(x) || 0).toFixed(1); }
-    function esc(s) {
-      return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-    }
+  }
+  return out;
+}
 
-    /* ---------- Dữ liệu cục bộ: bản sao từ server + hàng đợi gửi ---------- */
-    function persistLocalState() {
-      if (state.demo || !state.uid) return;
-      lsSet("nippo_cache", JSON.stringify({ uid: state.uid, serverDocs: state.serverDocs }));
-      lsSet("nippo_outbox", JSON.stringify({ uid: state.uid, ops: state.outbox }));
-    }
-    function saveSession(exp) {
-      if (state.demo || !state.token) return;
-      const prev = lsJson("nippo_session", {}) || {};
-      lsSet("nippo_session", JSON.stringify({
-        token: state.token, exp: exp || prev.exp || 0,
-        user: { uid: state.uid, name: state.myName, email: state.myEmail, role: state.role, isAdmin: state.isAdmin }
-      }));
-    }
+// Chữ bắt đầu bằng "=" có thể bị Sheets chạy như công thức
+function safeText_(v) { const s = String(v == null ? '' : v); return s.charAt(0) === '=' ? "'" + s : s; }
+function str_(v, max) { return safeText_(String(v == null ? '' : v).slice(0, max || 300)); }
+function toMin_(hhmm) { const p = hhmm.split(':'); return Number(p[0]) * 60 + Number(p[1]); }
+function calc_(start, end, brk) {
+  let w = toMin_(end) - toMin_(start);
+  if (w < 0) w += 1440;
+  const net = Math.max(0, w - brk);
+  return { hours: (net / 60).toFixed(1), overtime: (Math.max(0, net - STANDARD_MIN) / 60).toFixed(1) };
+}
+function num_(v) {
+  const n = parseFloat(v);
+  if (isNaN(n) || n < 0 || n > 24) throw 'bad_request';
+  return n.toFixed(1);
+}
 
-    // docs hiển thị = dữ liệu server + các thao tác chưa gửi được (⏳)
-    function recompute() {
-      const docs = JSON.parse(JSON.stringify(state.serverDocs || {}));
-      state.outbox.forEach(op => {
-        if (op.action === "upsertReport") {
-          const entry = Object.assign({}, op.entry, { _pending: true });
-          let placed = false;
-          Object.keys(docs).forEach(uid => {
-            const list = docs[uid].entries || [];
-            const i = list.findIndex(x => x.id === entry.id);
-            if (i >= 0) { list[i] = entry; placed = true; }
-          });
-          if (!placed) {
-            const d = docs[state.uid] || (docs[state.uid] = { name: state.myName, entries: [] });
-            d.entries.push(entry);
-          }
-        } else if (op.action === "deleteReport") {
-          Object.keys(docs).forEach(uid => {
-            docs[uid].entries = (docs[uid].entries || []).filter(x => x.id !== op.id);
-          });
-        }
-      });
-      state.docs = docs;
-    }
+function validateEntry_(e) {
+  if (!e || !/^[a-z0-9]{6,32}$/.test(String(e.id))) throw 'bad_request';
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(e.date))) throw 'bad_request';
+  if (!/^\d{2}:\d{2}$/.test(String(e.start)) || !/^\d{2}:\d{2}$/.test(String(e.end))) throw 'bad_request';
+  const brk = Number(e.breakTime);
+  if (isNaN(brk) || brk < 0 || brk > 480) throw 'bad_request';
+  if (WEATHERS.indexOf(e.weather) < 0 || WORK_TYPES.indexOf(e.workType) < 0) throw 'bad_request';
+  return brk;
+}
 
-    function nameOf(uid) {
-      return (state.docs[uid] && state.docs[uid].name)
-        || (state.members[uid] && state.members[uid].name)
-        || (uid === state.uid && state.myName)
-        || String(uid || "").split("@")[0] || "?";
-    }
-    function canSeeAll() { return state.isAdmin || state.role === "manager"; }
-    function canDeleteReport(r) { return state.isAdmin || r.uid === state.uid; }
+function findReportRow_(sh, id) {
+  const ids = sh.getRange(1, 1, sh.getLastRow(), 1).getValues();
+  for (let i = 1; i < ids.length; i++) if (String(ids[i][0]) === id) return i + 1;
+  return -1;
+}
 
-    function allReports() {
-      const out = [];
-      Object.keys(state.docs).forEach(uid => {
-        ((state.docs[uid] && state.docs[uid].entries) || []).forEach(e => {
-          out.push(Object.assign({}, e, { uid: uid, name: nameOf(uid) }));
-        });
-      });
-      return out.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
-    }
-    function visibleReports() {
-      return allReports().filter(r => canSeeAll() || r.uid === state.uid);
-    }
+function upsertReport_(user, e) {
+  const brk = validateEntry_(e);
+  const sh = reportSheet_();
+  const rowNo = findReportRow_(sh, String(e.id));
+  let ownerUid = user.uid, ownerName = user.name, ownerEmail = user.email;
 
-    function isEditingNow() {
-      const el = document.activeElement;
-      if (!el || !["INPUT", "SELECT", "TEXTAREA"].includes(el.tagName)) return false;
-      return ["adminTableContainer", "userPermissionsList"].some(id => {
-        const box = document.getElementById(id);
-        return box && box.contains(el);
-      });
+  if (rowNo > 0) {
+    const cur = sh.getRange(rowNo, 1, 1, REPORT_COLS.length).getValues()[0];
+    ownerUid = cell_(cur[1]); ownerName = cell_(cur[2]); ownerEmail = cell_(cur[3]);
+    if (!user.isAdmin) {
+      if (ownerUid === user.uid) return; // gửi lại (retry) -> bỏ qua, không trùng
+      throw 'forbidden';
     }
-    function rerender() {
-      if (state.page === "calendar") renderCalendar();
-      if (state.page === "admin") renderAdminTable();
-      if (state.page === "users") renderUserPermissions();
-    }
+  }
 
-    /* ---------- Gọi server ---------- */
-    async function api(action, data) {
-      const url = cfgScriptUrl();
-      if (!url) throw new Error("no-url");
-      const body = JSON.stringify(Object.assign({ action: action, token: state.token }, data || {}));
-      const res = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: body
-      });
-      if (!res.ok) throw new Error("http " + res.status);
-      return await res.json();
-    }
+  let hours, overtime;
+  if (rowNo > 0 && user.isAdmin) {
+    hours = num_(e.workHours);
+    overtime = num_(e.overtime);
+  } else {
+    const c = calc_(e.start, e.end, brk);
+    hours = c.hours; overtime = c.overtime;
+  }
+  const safety = Array.isArray(e.safety) ? e.safety.slice(0, 20).map(function (s) { return str_(s, 60); }) : [];
+  const values = [[
+    String(e.id), ownerUid, safeText_(ownerName), ownerEmail, String(e.date), str_(e.site, 200),
+    e.weather, e.workType, String(e.start), String(e.end), String(brk), hours, overtime,
+    str_(e.task, 500), str_(e.tools, 300), JSON.stringify(safety), str_(e.memo, 1000),
+    new Date().toISOString(), e.health === '不良' ? '不良' : '良好', str_(e.healthNote, 300)
+  ]];
+  const target = rowNo > 0 ? rowNo : sh.getLastRow() + 1;
+  sh.getRange(target, 1, 1, REPORT_COLS.length).setNumberFormat('@').setValues(values);
+}
 
-    function applyServerState(r) {
-      if (r.me) {
-        state.uid = r.me.uid; state.myName = r.me.name || state.myName; state.myEmail = r.me.email || "";
-        state.role = r.me.role; state.isAdmin = !!r.me.isAdmin;
-      }
-      state.serverDocs = r.docs || {};
-      state.members = r.members || {};
-      recompute();
-      persistLocalState();
-      saveSession(r.exp);
-      applyRole();
-      if (!isEditingNow()) rerender();
-    }
+function deleteReport_(user, id) {
+  const sh = reportSheet_();
+  const rowNo = findReportRow_(sh, String(id));
+  if (rowNo < 0) return;
+  const owner = cell_(sh.getRange(rowNo, 2).getValue());
+  if (!user.isAdmin && owner !== user.uid) throw 'forbidden';
+  sh.deleteRow(rowNo);
+}
 
-    let pulling = false;
-    async function pullFromBackend() {
-      if (state.demo || !state.token || !cfgScriptUrl() || pulling) return;
-      pulling = true;
-      try {
-        const r = await api("getState");
-        if (r.ok) applyServerState(r);
-        else if (r.error === "auth") handleAuthExpired();
-      } catch (e) {} finally { pulling = false; }
-    }
+/* ---------- Members / roles (chỉ Admin) ---------- */
+function requireAdmin_(user) { if (!user.isAdmin) throw 'forbidden'; }
+function findMemberRow_(email) {
+  const sh = SpreadsheetApp.getActive().getSheetByName(SHEET_MEMBERS);
+  const rows = sh.getDataRange().getValues();
+  for (let i = 1; i < rows.length; i++) {
+    if (String(rows[i][0]).toLowerCase() === email) return { sh: sh, row: i + 1, vals: rows[i] };
+  }
+  return null;
+}
 
-    let flushing = false;
-    async function flushOutbox() {
-      if (state.demo || !state.token || !cfgScriptUrl() || flushing) return;
-      flushing = true;
-      try {
-        while (state.outbox.length) {
-          const op = state.outbox[0];
-          let r;
-          try { r = await api(op.action, op); } catch (e) { break; }   // mất mạng: để lại, thử lại sau
-          if (r && r.ok) {
-            state.outbox.shift();
-          } else if (r && r.error === "auth") {
-            handleAuthExpired(); break;
-          } else if (r && (r.error === "bad_request" || r.error === "forbidden")) {
-            state.outbox.shift();                                      // server từ chối hẳn: bỏ thao tác này
-            showToast(t("opRejected"));
-          } else {
-            break;                                                     // lỗi tạm thời: giữ lại, thử sau
-          }
-          persistLocalState();
-        }
-      } finally { flushing = false; }
-      recompute();
-      persistLocalState();
-      await pullFromBackend();
-      if (!isEditingNow()) rerender();
-    }
+function setRole_(user, uid, role) {
+  requireAdmin_(user);
+  const email = String(uid || '').toLowerCase();
+  if (ROLES.indexOf(role) < 0 || isRoot_(email)) throw 'forbidden';
+  if (email === user.uid && role !== 'admin') throw 'forbidden';
+  const m = findMemberRow_(email);
+  if (!m) throw 'bad_request';
+  m.sh.getRange(m.row, 3).setNumberFormat('@').setValue(role);
+}
 
-    function handleAuthExpired() {
-      state.token = null;
-      lsDel("nippo_session");
-      document.getElementById("appScreen").classList.add("hidden");
-      document.getElementById("loginScreen").classList.remove("hidden");
-      document.getElementById("loginStatus").textContent = t("sessionExpired");
-      toggleDrawer(false);
-      initGoogleAuth();
-    }
+function addMember_(user, email, role) {
+  requireAdmin_(user);
+  email = String(email || '').trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || ROLES.indexOf(role) < 0) throw 'bad_request';
+  const m = findMemberRow_(email);
+  if (m) {
+    if (!isRoot_(email)) m.sh.getRange(m.row, 3).setNumberFormat('@').setValue(role);
+    return;
+  }
+  const sh = SpreadsheetApp.getActive().getSheetByName(SHEET_MEMBERS);
+  sh.getRange(sh.getLastRow() + 1, 1, 1, MEMBER_COLS.length).setNumberFormat('@').setValues([[email, '', role, '']]);
+}
 
-    /* ---------- Đăng nhập ---------- */
-    function applyRole() {
-      state.user = { name: state.myName, email: state.myEmail, role: state.role };
-      document.getElementById("drawerName").textContent = state.myName;
-      document.getElementById("drawerEmail").textContent = state.myEmail || "";
-      document.getElementById("drawerRoleBadge").innerHTML = badgeFor(state.user);
-      document.getElementById("navAdmin").classList.toggle("hidden", !canSeeAll());
-      document.getElementById("navUsers").classList.toggle("hidden", !state.isAdmin);
-      document.getElementById("cfgCard").classList.toggle("hidden", !state.isAdmin || state.demo);
-      document.getElementById("settingsAccountInfo").textContent =
-        state.myName + (state.myEmail ? " (" + state.myEmail + ")" : "") + " — " + t(state.role) + (state.demo ? " [DEMO]" : "");
-    }
-
-    function showApp() {
-      const logoHtml = `<img src="${APP_LOGO_SRC}" alt="SUGIMOTO" onerror="logoFallback(this)" />`;
-      document.getElementById("topAvatar").innerHTML = logoHtml;
-      document.getElementById("drawerAvatar").innerHTML = logoHtml;
-      document.getElementById("loginScreen").classList.add("hidden");
-      document.getElementById("appScreen").classList.remove("hidden");
-      switchPage("report");
-    }
-
-    async function handleGoogleCredential(response) {
-      const status = document.getElementById("loginStatus");
-      status.textContent = t("loggingIn");
-      try {
-        state.token = null;
-        const r = await api("login", { idToken: response.credential });
-        if (!r.ok) {
-          status.textContent = r.error === "not_allowed" ? t("notAllowed") : t("googleFail");
-          return;
-        }
-        state.demo = false;
-        state.token = r.token;
-        const prev = lsJson("nippo_outbox", null);
-        const cache = lsJson("nippo_cache", null);
-        state.outbox = (prev && prev.uid === r.me.uid && prev.ops) ? prev.ops : [];
-        if (!(cache && cache.uid === r.me.uid)) lsDel("nippo_cache");
-        applyServerState(r);
-        status.textContent = "";
-        showApp();
-        applyLanguage();
-        flushOutbox();
-      } catch (e) {
-        status.textContent = t("netFail");
-      }
-    }
-
-    function restoreSession() {
-      const sess = lsJson("nippo_session", null);
-      if (!sess || !sess.token || !sess.user || !(sess.exp > Date.now()) || !cfgScriptUrl()) return false;
-      state.token = sess.token;
-      state.uid = sess.user.uid; state.myName = sess.user.name; state.myEmail = sess.user.email;
-      state.role = sess.user.role; state.isAdmin = !!sess.user.isAdmin;
-      const cache = lsJson("nippo_cache", null);
-      if (cache && cache.uid === state.uid) state.serverDocs = cache.serverDocs || {};
-      const ob = lsJson("nippo_outbox", null);
-      state.outbox = (ob && ob.uid === state.uid && ob.ops) ? ob.ops : [];
-      recompute();
-      applyRole();
-      showApp();
-      applyLanguage();
-      pullFromBackend().then(flushOutbox);
-      return true;
-    }
-
-    function demoLogin(role, name, email) {
-      if (!CONFIG.ALLOW_DEMO) return;
-      state.demo = true; state.token = null;
-      state.uid = "demo_" + role; state.myName = name; state.myEmail = email;
-      state.role = role; state.isAdmin = role === "admin";
-      state.serverDocs = {}; state.members = {}; state.outbox = [];
-      state.members[state.uid] = { name: name, email: email, role: role };
-      recompute();
-      applyRole();
-      showApp();
-      applyLanguage();
-    }
-
-    function signOut() {
-      if (state.outbox.length && !state.demo && !confirm(t("confirmSignOutPending"))) return;
-      ["nippo_session", "nippo_cache", "nippo_outbox"].forEach(lsDel);
-      state.token = null; state.uid = null; state.demo = false; state.isAdmin = false; state.role = "employee";
-      state.serverDocs = {}; state.docs = {}; state.members = {}; state.outbox = [];
-      document.getElementById("appScreen").classList.add("hidden");
-      document.getElementById("loginScreen").classList.remove("hidden");
-      document.getElementById("loginStatus").textContent = "";
-      toggleDrawer(false);
-      initGoogleAuth();
-    }
-
-    let gsiTries = 0;
-    function initGoogleAuth() {
-      const status = document.getElementById("loginStatus");
-      const configured = !!(cfgClientId() && cfgScriptUrl());
-      document.getElementById("loginCfg").classList.toggle("hidden", !!(CONFIG.GOOGLE_CLIENT_ID && CONFIG.SCRIPT_URL));
-      document.getElementById("demoLoginWrap").classList.toggle("hidden", !CONFIG.ALLOW_DEMO);
-      document.getElementById("googleBtnWrap").innerHTML = "";
-      if (!configured) { status.textContent = t("notConfigured"); return; }
-      if (window.google && window.google.accounts && window.google.accounts.id) {
-        window.google.accounts.id.initialize({ client_id: cfgClientId(), callback: handleGoogleCredential });
-        window.google.accounts.id.renderButton(document.getElementById("googleBtnWrap"), {
-          theme: state.theme === "dark" ? "filled_black" : "outline", size: "large", text: "signin_with", shape: "pill"
-        });
-        if (status.textContent === t("notConfigured")) status.textContent = "";
-      } else if (gsiTries++ < 40) {
-        setTimeout(initGoogleAuth, 300);
-      } else {
-        status.textContent = t("gsiFail");
-      }
-    }
-
-    /* ---------- Giao diện ---------- */
-    function toggleDrawer(open) {
-      document.getElementById("drawer").classList.toggle("open", open);
-      document.getElementById("drawerBackdrop").classList.toggle("open", open);
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.style.display = "block";
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => { el.style.display = "none"; }, 2400);
-    }
-
-    const WEATHERS = [
-      { ja: "晴", label: "☀️ Nắng (晴)" }, { ja: "曇", label: "☁️ Mây (曇)" },
-      { ja: "雨", label: "🌧️ Mưa (雨)" }, { ja: "雪", label: "❄️ Tuyết (雪)" }
-    ];
-    const WORK_TYPES = [
-      { ja: "出勤日", label: "Đi làm thường (出勤日)" },
-      { ja: "休日出勤", label: "Làm ngày nghỉ (休日出勤)" }
-    ];
-    function renderPills() {
-      document.getElementById("weatherGroup").innerHTML = WEATHERS.map(w =>
-        `<button type="button" class="pill ${state.weather === w.ja ? "active" : ""}" onclick="selectWeather('${w.ja}')">${lbl(w)}</button>`).join("");
-      document.getElementById("workTypeGroup").innerHTML = WORK_TYPES.map(w =>
-        `<button type="button" class="pill ${state.workType === w.ja ? "active" : ""}" onclick="selectWorkType('${w.ja}')">${lbl(w)}</button>`).join("");
-    }
-    function selectWeather(v) { state.weather = v; renderPills(); }
-    function selectWorkType(v) { state.workType = v; renderPills(); }
-    function weatherIcon(ja) { return ICONS[ja] || ""; }
-
-    function switchPage(page) {
-      toggleDrawer(false);
-      state.page = page;
-      document.getElementById("topPageTitle").textContent = t("page_" + page);
-      ["pageReport", "pageCalendar", "pageAdmin", "pageUsers", "pageSettings"].forEach(p => {
-        document.getElementById(p).classList.toggle("hidden", p !== "page" + page.charAt(0).toUpperCase() + page.slice(1));
-      });
-      ["navReport", "navCalendar", "navAdmin", "navUsers", "navSettings"].forEach(p => {
-        document.getElementById(p).classList.toggle("active", p === "nav" + page.charAt(0).toUpperCase() + page.slice(1));
-      });
-      if (page === "calendar") renderCalendar();
-      if (page === "admin") renderAdminTable();
-      if (page === "users") renderUserPermissions();
-    }
-
-    function calculateHours() {
-      const start = document.getElementById("fStart").value;
-      const end = document.getElementById("fEnd").value;
-      const breakMin = parseInt(document.getElementById("fBreak").value, 10) || 0;
-      if (!start || !end) return { hours: "0.0", overtime: "0.0" };
-      const [sH, sM] = start.split(":").map(Number);
-      const [eH, eM] = end.split(":").map(Number);
-      let workMin = (eH * 60 + eM) - (sH * 60 + sM);
-      if (workMin < 0) workMin += 24 * 60;
-      const net = Math.max(0, workMin - breakMin);
-      const hours = (net / 60).toFixed(1);
-      const overtime = (Math.max(0, net - STANDARD_WORK_MINUTES) / 60).toFixed(1);
-      document.getElementById("calcSummary").textContent = t("calc", { h: hours, ot: overtime });
-      return { hours, overtime };
-    }
-
-    function submitReport(e) {
-      e.preventDefault();
-      if (!state.uid) return;
-      const calc = calculateHours();
-      const entry = {
-        id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-        date: document.getElementById("fDate").value,
-        site: document.getElementById("fSite").value.trim(),
-        start: document.getElementById("fStart").value,
-        end: document.getElementById("fEnd").value,
-        breakTime: document.getElementById("fBreak").value,
-        workHours: calc.hours, overtime: calc.overtime,
-        task: document.getElementById("fTask").value.trim(),
-        weather: state.weather, workType: state.workType,
-        tools: document.getElementById("fTools").value.trim() || "なし",
-        safety: Array.from(document.querySelectorAll(".safety-cb:checked")).map(cb => cb.value),
-        memo: document.getElementById("fMemo").value.trim() || "特になし"
-      };
-      // Lưu vào hàng đợi trước (không mất dữ liệu khi mất mạng), rồi mới gửi. Gửi lại không gây trùng vì có id.
-      state.outbox.push({ opId: entry.id, action: "upsertReport", entry: entry });
-      recompute();
-      persistLocalState();
-
-      showToast(t("sent"));
-      document.getElementById("fTask").value = "";
-      document.getElementById("fTools").value = "";
-      document.getElementById("fMemo").value = "";
-      checkAllSafety(false);
-      state.selectedDate = entry.date;
-      const d = new Date(entry.date + "T00:00:00");
-      if (!isNaN(d)) { state.calYear = d.getFullYear(); state.calMonth = d.getMonth(); }
-      switchPage("calendar");
-      flushOutbox().then(() => { if (state.outbox.length && !state.demo) showToast(t("queued")); });
-    }
-
-    function deleteReport(uid, id) {
-      if (!confirm(t("confirmDelete"))) return;
-      state.outbox.push({ opId: "d" + id, action: "deleteReport", id: id });
-      recompute();
-      persistLocalState();
-      showToast(t("deleted"));
-      rerender();
-      flushOutbox();
-    }
-
-    function saveEdit(uid, id) {
-      const doc = state.docs[uid];
-      const found = doc && (doc.entries || []).find(x => x.id === id);
-      if (!found) return;
-      const entry = Object.assign({}, found);
-      delete entry._pending;
-      const h = parseFloat(document.getElementById("eh_" + id).value);
-      const o = parseFloat(document.getElementById("eo_" + id).value);
-      if (!(h >= 0 && h <= 24 && o >= 0 && o <= 24)) { showToast(t("invalidHours")); return; }
-      entry.workHours = h.toFixed(1);
-      entry.overtime = o.toFixed(1);
-      state.outbox.push({ opId: "e" + Date.now().toString(36), action: "upsertReport", entry: entry });
-      recompute();
-      persistLocalState();
-      showToast(t("updHours"));
-      rerender();
-      flushOutbox();
-    }
-
-    function renderCalendar() {
-      const y = state.calYear, m = state.calMonth;
-      document.getElementById("calMonthTitle").textContent = `${y}/${m + 1}`;
-      const daysInMonth = new Date(y, m + 1, 0).getDate();
-      const firstDay = new Date(y, m, 1).getDay();
-      const today = todayStr();
-
-      const byDate = {};
-      visibleReports().forEach(r => { (byDate[r.date] = byDate[r.date] || []).push(r); });
-
-      let html = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map(d => `<div class="cal-dow">${d}</div>`).join("");
-      for (let i = 0; i < firstDay; i++) html += `<div class="cal-day empty"></div>`;
-      for (let d = 1; d <= daysInMonth; d++) {
-        const dStr = `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
-        const dayReports = byDate[dStr] || [];
-        const totalHours = dayReports.reduce((acc, r) => acc + (parseFloat(r.workHours) || 0), 0);
-        const chips = dayReports.map(r =>
-          `<div class="event-chip ${r.workType === "休日出勤" ? "holiday" : ""}">${weatherIcon(r.weather)} ${esc(r.name)}: ${num1(r.workHours)}h</div>`).join("");
-        html += `
-          <div class="cal-day ${dStr === today ? "today" : ""}" onclick="selectDate('${dStr}')">
-            <span class="cal-num">${d}</span>
-            ${totalHours > 0 ? `<div style="font-size:10px;font-weight:700;">${t("total")}: ${totalHours.toFixed(1)}h</div>` : ""}
-            ${chips}
-          </div>`;
-      }
-      document.getElementById("calGrid").innerHTML = html;
-      selectDate(state.selectedDate);
-    }
-
-    function changeMonth(delta) {
-      state.calMonth += delta;
-      if (state.calMonth < 0) { state.calMonth = 11; state.calYear--; }
-      if (state.calMonth > 11) { state.calMonth = 0; state.calYear++; }
-      renderCalendar();
-    }
-
-    function selectDate(dStr) {
-      state.selectedDate = dStr;
-      document.getElementById("selectedDateTitle").textContent = t("dayDetail") + dStr;
-      const list = visibleReports().filter(r => r.date === dStr);
-      document.getElementById("dayReportsList").innerHTML = list.length ? list.map(r => `
-        <div class="card" style="margin-top:8px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-            <div><strong>${esc(r.name)}</strong> - ${esc(r.site)}${r._pending ? ` <span class="hint" title="${esc(t("pendingMark"))}">⏳</span>` : ""}</div>
-            ${canDeleteReport(r) ? `<button type="button" class="btn btn-danger btn-sm" onclick="deleteReport('${esc(r.uid)}','${esc(r.id)}')">${t("del")}</button>` : ""}
-          </div>
-          <div class="hint">${weatherIcon(r.weather)} ${esc(r.weather || "")} | ${esc(r.workType || "")}</div>
-          <div class="hint">📋 ${esc(r.task)}${r.tools && r.tools !== "なし" ? " | 🔧 " + esc(r.tools) : ""}</div>
-          ${r.safety ? `<div class="hint">✅ ${t("safety")}: ${r.safety.length}/${SAFETY_ITEMS.length}${r.safety.length ? " (" + r.safety.map(esc).join("、") + ")" : ""}</div>` : ""}
-          ${r.memo && r.memo !== "特になし" ? `<div class="hint">📝 ${esc(r.memo)}</div>` : ""}
-          <div class="hint">${esc(r.start)} - ${esc(r.end)} (${t("restFmt", { m: esc(r.breakTime) })})</div>
-          <div style="color:var(--primary);font-weight:600;">${t("work", { h: num1(r.workHours), o: num1(r.overtime) })}</div>
-        </div>`).join("") : `<p class="hint">${t("noData")}</p>`;
-      document.getElementById("dayDetailCard").classList.remove("hidden");
-    }
-
-    function getFilteredAdminRows() {
-      const input = document.getElementById("adminSearch");
-      const kw = input ? input.value.trim().toLowerCase() : "";
-      return visibleReports().filter(r =>
-        r.name.toLowerCase().includes(kw) || (r.site || "").toLowerCase().includes(kw));
-    }
-
-    function renderAdminTable() {
-      const rows = getFilteredAdminRows();
-      const edit = state.isAdmin;
-      let html = `<table style="width:100%; border-collapse:collapse; font-size:13px;">
-        <tr style="border-bottom:2px solid var(--border);">
-          <th style="text-align:left; padding:8px;">${t("emp")}</th>
-          <th style="padding:8px;">${t("date")}</th>
-          <th style="padding:8px;">${t("time")}</th>
-          <th style="padding:8px;">${t("hours")}</th>
-          <th style="padding:8px;">${t("ot")}</th>
-          ${edit ? `<th style="padding:8px;">${t("act")}</th>` : ""}
-        </tr>`;
-      rows.forEach(r => {
-        html += `
-          <tr style="border-bottom:1px solid var(--border);">
-            <td style="padding:8px;">${esc(r.name)}${r._pending ? " ⏳" : ""}<div class="hint" style="margin:0;">${esc(r.site || "")}</div></td>
-            <td style="padding:8px; text-align:center;">${esc(r.date)}</td>
-            <td style="padding:8px; text-align:center;">${esc(r.start)}-${esc(r.end)}</td>
-            <td style="padding:8px; text-align:center;">${edit ? `<input type="number" step="0.1" min="0" max="24" id="eh_${esc(r.id)}" value="${num1(r.workHours)}" style="width:72px; padding:4px;">` : num1(r.workHours)}</td>
-            <td style="padding:8px; text-align:center;">${edit ? `<input type="number" step="0.1" min="0" max="24" id="eo_${esc(r.id)}" value="${num1(r.overtime)}" style="width:72px; padding:4px;">` : num1(r.overtime)}</td>
-            ${edit ? `<td style="padding:8px; text-align:center; white-space:nowrap;">
-                <button type="button" class="btn btn-primary btn-sm" onclick="saveEdit('${esc(r.uid)}','${esc(r.id)}')">${t("save")}</button>
-                <button type="button" class="btn btn-danger btn-sm" onclick="deleteReport('${esc(r.uid)}','${esc(r.id)}')">${t("del")}</button>
-              </td>` : ""}
-          </tr>`;
-      });
-      html += `</table>`;
-      document.getElementById("adminTableContainer").innerHTML = html;
-    }
-
-    // Chống "CSV injection": ô bắt đầu bằng = + - @ sẽ bị Excel chạy như công thức
-    function csvCell(val) {
-      let s = String(val == null ? "" : val);
-      if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
-      return '"' + s.replace(/"/g, '""') + '"';
-    }
-
-    function exportAdminCSV() {
-      const rows = getFilteredAdminRows();
-      const headers = ["日付", "氏名", "現場名", "天候", "出勤区分", "開始時刻", "終了時刻", "休憩(分)", "実働(h)", "残業(h)", "作業内容", "使用機械工具", "安全確認", "メモ"];
-      const lines = [headers.map(csvCell).join(",")];
-      rows.forEach(r => {
-        lines.push([r.date, r.name, r.site, r.weather, r.workType, r.start, r.end, r.breakTime,
-          num1(r.workHours), num1(r.overtime), r.task, r.tools, (r.safety || []).join("・"), r.memo].map(csvCell).join(","));
-      });
-      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url; a.download = `sagyo-nippo-${todayStr()}.csv`;
-      document.body.appendChild(a); a.click(); document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast(t("exported"));
-    }
-
-    /* ---------- Phân quyền (Admin) ---------- */
-    function renderUserPermissions() {
-      const keepEmail = (document.getElementById("newMemberEmail") || {}).value || "";
-      const ids = Object.keys(state.members).sort();
-      let html = `<p class="hint" style="margin-bottom:10px;">${t("permHint")}</p>
-        <div class="card" style="display:flex; flex-direction:column; gap:8px;">
-          <input type="email" id="newMemberEmail" placeholder="${esc(t("emailPh"))}" value="${esc(keepEmail)}" />
-          <div style="display:flex; gap:8px;">
-            <select id="newMemberRole">
-              <option value="employee">${t("employee")}</option>
-              <option value="manager">${t("manager")}</option>
-              <option value="admin">${t("admin")}</option>
-            </select>
-            <button type="button" class="btn btn-primary btn-sm" onclick="addMember()">${t("addMember")}</button>
-          </div>
-        </div>`;
-      if (!ids.length) html += `<p class="hint">${t("noMembers")}</p>`;
-      ids.forEach(id => {
-        const m = state.members[id] || {};
-        const locked = m.root || id === state.uid;
-        html += `
-          <div class="card" style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
-            <div style="min-width:0;"><strong>${esc(m.name || id.split("@")[0])}</strong>${id === state.uid ? ' <span class="hint">(you)</span>' : ""}
-              <div class="hint" style="margin:0; overflow:hidden; text-overflow:ellipsis;">${esc(m.email || id)}</div></div>
-            ${locked
-              ? `<span class="badge badge-admin">${esc(t(m.role || "admin"))}</span>`
-              : `<div style="display:flex; gap:6px; align-items:center;">
-                   <select style="width:auto;" onchange="changeRole('${esc(id)}', this.value)">
-                     <option value="employee" ${m.role === "employee" ? "selected" : ""}>${t("employee")}</option>
-                     <option value="manager" ${m.role === "manager" ? "selected" : ""}>${t("manager")}</option>
-                     <option value="admin" ${m.role === "admin" ? "selected" : ""}>${t("admin")}</option>
-                   </select>
-                   <button type="button" class="btn btn-danger btn-sm" onclick="removeMember('${esc(id)}')">${t("del")}</button>
-                 </div>`}
-          </div>`;
-      });
-      document.getElementById("userPermissionsList").innerHTML = html;
-    }
-
-    async function adminCall(action, data, okMsg) {
-      if (state.demo) {
-        const id = String(data.uid || data.email || "").toLowerCase();
-        if (action === "addMember") state.members[id] = { name: "", email: id, role: data.role };
-        if (action === "setRole" && state.members[id]) state.members[id].role = data.role;
-        if (action === "removeMember") delete state.members[id];
-        showToast(okMsg); renderUserPermissions(); return;
-      }
-      try {
-        const r = await api(action, data);
-        if (r.ok) { showToast(okMsg); await pullFromBackend(); renderUserPermissions(); }
-        else if (r.error === "auth") handleAuthExpired();
-        else showToast(t("opRejected"));
-      } catch (e) { showToast(t("netFail")); }
-    }
-    function changeRole(id, role) { adminCall("setRole", { uid: id, role: role }, t("updRole")); }
-    function addMember() {
-      const email = document.getElementById("newMemberEmail").value.trim().toLowerCase();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showToast(t("invalidEmail")); return; }
-      adminCall("addMember", { email: email, role: document.getElementById("newMemberRole").value }, t("memberAdded"));
-    }
-    function removeMember(id) {
-      if (!confirm(t("confirmRemove"))) return;
-      adminCall("removeMember", { uid: id }, t("memberRemoved"));
-    }
-
-    /* ---------- Tiện ích form ---------- */
-    const TASK_PRESETS = [
-      { ja: "足場組立・解体", vi: "Dựng/tháo giàn giáo" }, { ja: "内装・建物解体", vi: "Tháo dỡ/phá dỡ" },
-      { ja: "玉掛け・揚重", vi: "Cẩu hàng/tamakake" }, { ja: "片付け・清掃", vi: "Dọn dẹp/vệ sinh" }
-    ];
-    const SAFETY_ITEMS = ["朝礼・KYに参加", "保護具を着用", "工具・機械点検", "足場・開口部確認", "片付け・清掃", "安全帯を使用"];
-
-    function fillTask(jaText) {
-      const inp = document.getElementById("fTask");
-      inp.value = inp.value ? `${inp.value} / ${jaText}` : jaText;
-    }
-    function checkAllSafety(checked) {
-      document.querySelectorAll(".safety-cb").forEach(cb => { cb.checked = checked; });
-    }
-    function renderExtras() {
-      document.getElementById("taskPresets").innerHTML = TASK_PRESETS.map(p =>
-        `<button type="button" class="pill" onclick="fillTask('${p.ja}')">${presetLabel(p)}</button>`).join("");
-      if (!document.getElementById("safetyList").children.length) {
-        document.getElementById("safetyList").innerHTML = SAFETY_ITEMS.map((item, idx) =>
-          `<label class="check-item"><input type="checkbox" class="safety-cb" id="safe_${idx}" value="${item}" /> <span>${item}</span></label>`).join("");
-      }
-    }
-
-    /* ---------- Đa ngôn ngữ ---------- */
-    const DYN = {
-      vi: {
-        loggingIn: "Đang đăng nhập...", notConfigured: "Chưa cấu hình kết nối. Mở mục \"Cấu hình kết nối\" bên dưới hoặc nhờ Admin.",
-        googleFail: "Không thể xác thực tài khoản Google.", notAllowed: "Email này chưa được cấp quyền. Hãy nhờ Admin thêm email của bạn.",
-        netFail: "Không kết nối được máy chủ. Hãy thử lại.", sessionExpired: "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.",
-        gsiFail: "Không tải được Google Sign-In (kiểm tra mạng).",
-        saveFail: "Không lưu được, hãy thử lại.", opRejected: "Máy chủ từ chối thao tác này.",
-        queued: "Chưa gửi được lên máy chủ. App sẽ tự gửi lại khi có mạng.", pendingMark: "Đang chờ gửi",
-        confirmSignOutPending: "Còn báo cáo chưa gửi được. Đăng xuất sẽ làm mất chúng. Vẫn đăng xuất?",
-        noMembers: "Chưa có thành viên.", permHint: "Thêm email nhân viên và chọn quyền. Quản lý xem được toàn bộ chấm công; Admin sửa/xóa và phân quyền.",
-        emailPh: "Email nhân viên (vd: ten@gmail.com)", addMember: "Thêm", invalidEmail: "Email không hợp lệ.", invalidHours: "Số giờ phải từ 0 đến 24.",
-        memberAdded: "Đã thêm thành viên!", memberRemoved: "Đã xóa thành viên!", confirmRemove: "Xóa thành viên này khỏi danh sách?",
-        calc: "Thực tế: {h}h | Tăng ca (trên 8h): +{ot}h", sent: "Đã ghi chấm công!", saved: "Đã lưu cấu hình!",
-        deleted: "Đã xóa báo cáo!", confirmDelete: "Bạn có chắc muốn xóa báo cáo này?", exported: "Đã xuất file CSV!",
-        updHours: "Đã cập nhật giờ công!", updRole: "Đã cập nhật quyền!", dayDetail: "Chi tiết ngày: ", noData: "Không có dữ liệu.",
-        total: "Tổng", restFmt: "Nghỉ {m}p", work: "Công: {h}h | Tăng ca: +{o}h", safety: "An toàn",
-        emp: "Nhân viên", date: "Ngày", time: "Giờ", hours: "Công", ot: "Tăng ca", act: "Thao tác", save: "Lưu", del: "Xóa",
-        employee: "Nhân viên", manager: "Quản lý", admin: "Admin",
-        page_report: "Chấm công hôm nay", page_calendar: "Lịch làm việc", page_admin: "Quản lý chấm công", page_users: "Phân quyền Admin", page_settings: "Cài đặt"
-      },
-      ja: {
-        loggingIn: "ログイン中...", notConfigured: "接続設定が未完了です。下の「接続設定」を開くか、管理者に連絡してください。",
-        googleFail: "Googleアカウント認証に失敗しました。", notAllowed: "このメールは許可されていません。管理者に追加を依頼してください。",
-        netFail: "サーバーに接続できません。もう一度お試しください。", sessionExpired: "セッションの有効期限が切れました。再ログインしてください。",
-        gsiFail: "Googleサインインを読み込めません（ネットワークを確認）。",
-        saveFail: "保存できませんでした。もう一度お試しください。", opRejected: "サーバーがこの操作を拒否しました。",
-        queued: "まだ送信できていません。通信が回復すると自動で再送します。", pendingMark: "送信待ち",
-        confirmSignOutPending: "未送信の日報があります。ログアウトすると失われます。続行しますか？",
-        noMembers: "メンバーがいません。", permHint: "従業員のメールを追加して権限を選択します。マネージャーは全員の勤怠を閲覧、管理者は編集・削除・権限設定ができます。",
-        emailPh: "従業員のメール（例: name@gmail.com）", addMember: "追加", invalidEmail: "メールアドレスが正しくありません。", invalidHours: "時間は0〜24で入力してください。",
-        memberAdded: "メンバーを追加しました！", memberRemoved: "メンバーを削除しました！", confirmRemove: "このメンバーを一覧から削除しますか？",
-        calc: "実働: {h}h | 残業（8h超過分）: +{ot}h", sent: "勤怠を記録しました！", saved: "設定を保存しました！",
-        deleted: "日報を削除しました！", confirmDelete: "この日報を削除しますか？", exported: "CSVファイルを出力しました！",
-        updHours: "勤務時間を更新しました！", updRole: "権限を更新しました！", dayDetail: "日付の詳細: ", noData: "データがありません。",
-        total: "合計", restFmt: "休憩 {m}分", work: "実働: {h}h | 残業: +{o}h", safety: "安全確認",
-        emp: "従業員", date: "日付", time: "時間", hours: "実働", ot: "残業", act: "操作", save: "保存", del: "削除",
-        employee: "従業員", manager: "マネージャー", admin: "管理者",
-        page_report: "本日の勤怠", page_calendar: "勤務カレンダー", page_admin: "勤怠管理", page_users: "権限管理", page_settings: "設定"
-      },
-      en: {
-        loggingIn: "Signing in...", notConfigured: "Connection is not configured. Open \"Connection setup\" below or contact an Admin.",
-        googleFail: "Google sign-in failed.", notAllowed: "This email is not authorized. Ask an Admin to add you.",
-        netFail: "Cannot reach the server. Try again.", sessionExpired: "Your session expired. Please sign in again.",
-        gsiFail: "Could not load Google Sign-In (check your connection).",
-        saveFail: "Could not save. Try again.", opRejected: "The server rejected this action.",
-        queued: "Not sent yet. The app will retry automatically when you're online.", pendingMark: "Waiting to send",
-        confirmSignOutPending: "Some reports are not sent yet. Signing out will lose them. Continue?",
-        noMembers: "No members yet.", permHint: "Add employee emails and choose a role. Managers can view all timesheets; Admins can edit, delete and manage roles.",
-        emailPh: "Employee email (e.g. name@gmail.com)", addMember: "Add", invalidEmail: "Invalid email address.", invalidHours: "Hours must be between 0 and 24.",
-        memberAdded: "Member added!", memberRemoved: "Member removed!", confirmRemove: "Remove this member from the list?",
-        calc: "Actual: {h}h | Overtime (>8h): +{ot}h", sent: "Timesheet recorded!", saved: "Settings saved!",
-        deleted: "Report deleted!", confirmDelete: "Are you sure you want to delete this report?", exported: "CSV exported!",
-        updHours: "Hours updated!", updRole: "Role updated!", dayDetail: "Details for: ", noData: "No data.",
-        total: "Total", restFmt: "Break {m}m", work: "Work: {h}h | Overtime: +{o}h", safety: "Safety",
-        emp: "Employee", date: "Date", time: "Time", hours: "Hours", ot: "Overtime", act: "Action", save: "Save", del: "Delete",
-        employee: "Employee", manager: "Manager", admin: "Admin",
-        page_report: "Today's Timesheet", page_calendar: "Work Calendar", page_admin: "Manage Timesheets", page_users: "Permissions", page_settings: "Settings"
-      }
-    };
-    function t(key, vars) {
-      let s = (DYN[state.lang] && DYN[state.lang][key]) || DYN.vi[key] || key;
-      if (vars) Object.keys(vars).forEach(k => { s = s.split("{" + k + "}").join(vars[k]); });
-      return s;
-    }
-
-    const EN_NAMES = {
-      "晴": "Sunny", "曇": "Cloudy", "雨": "Rain", "雪": "Snow", "出勤日": "Regular day", "休日出勤": "Holiday work",
-      "足場組立・解体": "Scaffolding", "内装・建物解体": "Demolition", "玉掛け・揚重": "Rigging/lifting", "片付け・清掃": "Cleanup"
-    };
-    const ICONS = { "晴": "☀️", "曇": "☁️", "雨": "🌧️", "雪": "❄️" };
-    function lbl(x) {
-      if (state.lang === "vi") return x.label;
-      const ic = ICONS[x.ja] ? ICONS[x.ja] + " " : "";
-      return state.lang === "ja" ? ic + x.ja : ic + EN_NAMES[x.ja] + " (" + x.ja + ")";
-    }
-    function presetLabel(p) { return state.lang === "ja" ? p.ja : state.lang === "en" ? EN_NAMES[p.ja] : p.vi; }
-
-    const VS16 = String.fromCharCode(0xFE0F);
-    const normKey = s => s.split(VS16).join("").trim();
-    const STATIC_ROWS = [
-      ["Đăng nhập bằng tài khoản Google để chấm công.", "Googleアカウントでログインして勤怠を記録します。", "Sign in with your Google account to log your attendance."],
-      ["Đăng nhập Demo (Admin)", "デモログイン（管理者）", "Demo login (Admin)"],
-      ["Đăng nhập Demo (Quản lý)", "デモログイン（マネージャー）", "Demo login (Manager)"],
-      ["Đăng nhập Demo (Nhân viên)", "デモログイン（従業員）", "Demo login (Employee)"],
-      ["Cấu hình kết nối (chỉ làm một lần)", "接続設定（初回のみ）", "Connection setup (one time)"],
-      ["📥 Xuất CSV / Excel", "📥 CSV / Excel 出力", "📥 Export CSV / Excel"],
-      ["Menu", "メニュー", "Menu"],
-      ["📝 Chấm công hôm nay", "📝 本日の勤怠", "📝 Today's Timesheet"],
-      ["📅 Lịch làm việc", "📅 勤務カレンダー", "📅 Work Calendar"],
-      ["👑 Quản lý chấm công", "👑 勤怠管理", "👑 Manage Timesheets"],
-      ["👥 Phân quyền Admin", "👥 権限管理", "👥 Permissions"],
-      ["⚙️ Cài đặt", "⚙️ 設定", "⚙️ Settings"],
-      ["Ngày (日付)", "日付", "Date (日付)"],
-      ["Tên công trình (現場名)", "現場名", "Site Name (現場名)"],
-      ["VD: 桑名現場", "例: 桑名現場", "e.g. 桑名現場"],
-      ["Thời tiết (天候)", "天候", "Weather (天候)"],
-      ["Phân loại đi làm (出勤の区分)", "出勤の区分", "Work Type (出勤の区分)"],
-      ["Giờ bắt đầu", "作業開始の時刻", "Start Time"],
-      ["Giờ kết thúc", "作業終了の時刻", "End Time"],
-      ["Thời gian nghỉ (休憩時間)", "休憩時間", "Break Time (休憩時間)"],
-      ["Không nghỉ (0 phút)", "休憩なし（0分）", "No break (0 min)"],
-      ["Nghỉ 30 phút", "休憩30分", "30 min break"],
-      ["Nghỉ 1 tiếng (60 phút)", "休憩1時間（60分）", "1 hour break (60 min)"],
-      ["Nghỉ 1.5 tiếng (90 phút)", "休憩1.5時間（90分）", "1.5 hour break (90 min)"],
-      ["Nghỉ 2 tiếng (120 phút)", "休憩2時間（120分）", "2 hour break (120 min)"],
-      ["Nội dung công việc hôm nay (今日の作業内容)", "今日の作業内容", "Today's Tasks (今日の作業内容)"],
-      ["VD: 足場組立 / Dựng giàn giáo", "例: 足場組立", "e.g. 足場組立 / Scaffolding"],
-      ["Máy móc / dụng cụ (使用した機械・工具)", "使用した機械・工具", "Equipment / Tools (使用した機械・工具)"],
-      ["VD: インパクト / 吊り具", "例: インパクト / 吊り具", "e.g. インパクト / 吊り具"],
-      ["Xác nhận an toàn (安全確認)", "安全確認", "Safety Check (安全確認)"],
-      ["Chọn tất cả", "すべて選択", "Select All"],
-      ["ヒヤリハット・明日の予定 (Tùy chọn)", "ヒヤリハット・明日の予定", "Near-miss / Tomorrow's Plan"],
-      ["Gửi chấm công (送信)", "送信する", "Submit"],
-      ["◀ Tháng trước", "◀ 前月", "◀ Prev Month"],
-      ["Tháng sau ▶", "翌月 ▶", "Next Month ▶"],
-      ["Chạm vào ngày để xem chi tiết.", "日付をタップすると詳細を表示します。", "Tap a date to see details."],
-      ["📋 Bảng chấm công toàn công ty", "📋 全社の勤怠一覧", "📋 Company Timesheets"],
-      ["Tìm kiếm theo tên...", "名前で検索...", "Search by name..."],
-      ["👑 Phân quyền Quản lý (Admin)", "👑 権限設定（管理者）", "👑 Role Permissions (Admin)"],
-      ["Tài khoản đăng nhập", "ログインアカウント", "Signed-in Account"],
-      ["Đăng xuất", "ログアウト", "Sign Out"],
-      ["Ngôn ngữ (言語 / Language)", "言語設定", "Language"],
-      ["Chế độ giao diện", "テーマ設定", "Appearance"],
-      ["☀️ Sáng (Light)", "☀️ ライト", "☀️ Light"],
-      ["🌙 Tối (Dark)", "🌙 ダーク", "🌙 Dark"],
-      ["Google OAuth Client ID (tùy chọn)", "Google OAuth クライアントID（任意）", "Google OAuth Client ID (optional)"],
-      ["Google OAuth Client ID", "Google OAuth クライアントID", "Google OAuth Client ID"],
-      ["Lưu cấu hình", "設定を保存", "Save Settings"]
-    ];
-    const STATIC_I18N = {};
-    STATIC_ROWS.forEach(r => { STATIC_I18N[normKey(r[0])] = { ja: r[1], en: r[2] }; });
-
-    function translateStatic() {
-      const lang = state.lang;
-      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
-        acceptNode: n => (n.parentNode && n.parentNode.closest && n.parentNode.closest("script")) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
-      });
-      const nodes = [];
-      while (walker.nextNode()) nodes.push(walker.currentNode);
-      nodes.forEach(n => {
-        if (n._o === undefined) n._o = n.nodeValue;
-        const key = n._o.trim();
-        const tr = key && STATIC_I18N[normKey(key)];
-        if (!tr) return;
-        n.nodeValue = lang === "vi" ? n._o : n._o.replace(key, tr[lang]);
-      });
-      document.querySelectorAll("[placeholder]").forEach(el => {
-        if (el._ph === undefined) el._ph = el.getAttribute("placeholder");
-        const tr = STATIC_I18N[normKey(el._ph)];
-        el.setAttribute("placeholder", tr && lang !== "vi" ? tr[lang] : el._ph);
-      });
-    }
-
-    function badgeFor(u) {
-      if (u.role === "admin") return '<span class="badge badge-admin">Admin</span>';
-      if (u.role === "manager") return '<span class="badge badge-manager">' + esc(t("manager")) + "</span>";
-      return "";
-    }
-
-    function applyLanguage() {
-      document.documentElement.lang = state.lang;
-      translateStatic();
-      renderPills();
-      renderExtras();
-      calculateHours();
-      document.getElementById("topPageTitle").textContent = t("page_" + state.page);
-      if (state.uid) applyRole();
-      rerender();
-    }
-    function setLanguage(l) { state.lang = l; lsSet("app_lang", l); applyLanguage(); }
-    function setTheme(th) {
-      state.theme = th;
-      lsSet("app_theme", th);
-      document.documentElement.setAttribute("data-theme", th);
-      document.getElementById("btnLight").classList.toggle("active", th === "light");
-      document.getElementById("btnDark").classList.toggle("active", th === "dark");
-    }
-    function saveConfig(src) {
-      const p = src === "login" ? "lcfg" : "cfg";
-      state.scriptUrl = document.getElementById(p + "ScriptUrl").value.trim();
-      state.clientId = document.getElementById(p + "ClientId").value.trim();
-      lsSet("app_script_url", state.scriptUrl);
-      lsSet("app_client_id", state.clientId);
-      gsiTries = 0;
-      initGoogleAuth();
-      pullFromBackend();
-      showToast(t("saved"));
-    }
-
-    /* ---------- Khởi động ---------- */
-    document.querySelectorAll("img[data-logo]").forEach(i => { i.src = APP_LOGO_SRC; });
-    document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]').forEach(l => { l.href = APP_LOGO_SRC; });
-    document.getElementById("fDate").value = todayStr();
-    ["lcfgScriptUrl", "cfgScriptUrl"].forEach(id => { document.getElementById(id).value = cfgScriptUrl(); });
-    ["lcfgClientId", "cfgClientId"].forEach(id => { document.getElementById(id).value = cfgClientId(); });
-    if (CONFIG.SCRIPT_URL) document.getElementById("cfgScriptUrl").disabled = true;
-    if (CONFIG.GOOGLE_CLIENT_ID) document.getElementById("cfgClientId").disabled = true;
-    document.getElementById("selLang").value = state.lang;
-    setTheme(state.theme);
-    renderExtras();
-    applyLanguage();
-    initGoogleAuth();
-    restoreSession();
-
-    // Mở app qua đêm: đổi ngày mặc định sang hôm nay (giữ nguyên nếu người dùng đã chọn ngày khác)
-    let autoDate = todayStr();
-    document.addEventListener("visibilitychange", () => {
-      const el = document.getElementById("fDate"), now = todayStr();
-      if (el.value === autoDate) el.value = now;
-      autoDate = now;
-    });
-
-    // Tự đồng bộ: gửi lại thao tác còn tồn + tải dữ liệu mới
-    setInterval(() => { if (document.visibilityState === "visible" && state.token) flushOutbox(); }, 60000);
-    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && state.token) flushOutbox(); });
-    window.addEventListener("online", () => { if (state.token) flushOutbox(); });
-  </script>
-</body>
-</html>
+function removeMember_(user, uid) {
+  requireAdmin_(user);
+  const email = String(uid || '').toLowerCase();
+  if (isRoot_(email) || email === user.uid) throw 'forbidden';
+  const m = findMemberRow_(email);
+  // Đánh dấu chặn (không xóa dòng) để người thuộc ALLOWED_DOMAINS không tự được thêm lại
+  if (m) m.sh.getRange(m.row, 3).setNumberFormat('@').setValue('blocked');
+}
