@@ -165,11 +165,11 @@
             <div class="row-2">
               <div>
                 <label class="label" id="lblStart">Giờ bắt đầu</label>
-                <input type="time" id="fStart" value="08:00" required onchange="calculateHours()" />
+                <input type="time" id="fStart" value="08:00" required onchange="timesChanged()" />
               </div>
               <div>
                 <label class="label" id="lblEnd">Giờ kết thúc</label>
-                <input type="time" id="fEnd" value="17:00" required onchange="calculateHours()" />
+                <input type="time" id="fEnd" value="17:00" required onchange="timesChanged()" />
               </div>
             </div>
             <div style="margin-top: 10px;">
@@ -285,7 +285,7 @@
       ALLOW_DEMO: false
     };
 
-    const STANDARD_WORK_MINUTES = 8 * 60;
+    const STANDARD_WORK_MINUTES = 7 * 60;
 
     function lsGet(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
     function lsSet(key, value) { try { localStorage.setItem(key, value); } catch (e) {} }
@@ -644,6 +644,17 @@
       if (page === "users") renderUserPermissions();
     }
 
+    const BREAKS = [[600, 630], [720, 780], [900, 930]]; // phải giống Code.gs
+    function scheduledBreak(from, to) {
+      return BREAKS.reduce((sum, b) => from <= b[0] && to >= b[1] ? sum + b[1] - b[0] : sum, 0);
+    }
+    function timesChanged() {
+      const toMin = id => { const [h, m] = document.getElementById(id).value.split(":").map(Number); return h * 60 + m; };
+      const from = toMin("fStart"), to = toMin("fEnd");
+      const sched = scheduledBreak(from, to < from ? to + 1440 : to);
+      if (sched > 0) document.getElementById("fBreak").value = sched;
+      calculateHours();
+    }
     function calculateHours() {
       const start = document.getElementById("fStart").value;
       const end = document.getElementById("fEnd").value;
@@ -655,7 +666,7 @@
       if (workMin < 0) workMin += 24 * 60;
       const net = Math.max(0, workMin - breakMin);
       const hours = (net / 60).toFixed(1);
-      const overtime = (Math.max(0, net - STANDARD_WORK_MINUTES) / 60).toFixed(1);
+      const overtime = (Math.max(0, net - Math.min(STANDARD_WORK_MINUTES, workMin - scheduledBreak(sH * 60 + sM, sH * 60 + sM + workMin))) / 60).toFixed(1);
       document.getElementById("calcSummary").textContent = t("calc", { h: hours, ot: overtime });
       return { hours, overtime };
     }
@@ -947,7 +958,7 @@
         noMembers: "Chưa có thành viên.", permHint: "Thêm email nhân viên và chọn quyền. Quản lý xem được toàn bộ chấm công; Admin sửa/xóa và phân quyền.",
         emailPh: "Email nhân viên (vd: ten@gmail.com)", addMember: "Thêm", invalidEmail: "Email không hợp lệ.", invalidHours: "Số giờ phải từ 0 đến 24.",
         memberAdded: "Đã thêm thành viên!", memberRemoved: "Đã xóa thành viên!", confirmRemove: "Xóa thành viên này khỏi danh sách?",
-        calc: "Thực tế: {h}h | Tăng ca (trên 8h): +{ot}h", sent: "Đã ghi chấm công!", saved: "Đã lưu cấu hình!",
+        calc: "Thực tế: {h}h | Tăng ca: +{ot}h", sent: "Đã ghi chấm công!", saved: "Đã lưu cấu hình!",
         deleted: "Đã xóa báo cáo!", confirmDelete: "Bạn có chắc muốn xóa báo cáo này?", exported: "Đã xuất file CSV!",
         updHours: "Đã cập nhật giờ công!", updRole: "Đã cập nhật quyền!", dayDetail: "Chi tiết ngày: ", noData: "Không có dữ liệu.",
         total: "Tổng", restFmt: "Nghỉ {m}p", work: "Công: {h}h | Tăng ca: +{o}h", safety: "An toàn",
@@ -966,7 +977,7 @@
         noMembers: "メンバーがいません。", permHint: "従業員のメールを追加して権限を選択します。マネージャーは全員の勤怠を閲覧、管理者は編集・削除・権限設定ができます。",
         emailPh: "従業員のメール（例: name@gmail.com）", addMember: "追加", invalidEmail: "メールアドレスが正しくありません。", invalidHours: "時間は0〜24で入力してください。",
         memberAdded: "メンバーを追加しました！", memberRemoved: "メンバーを削除しました！", confirmRemove: "このメンバーを一覧から削除しますか？",
-        calc: "実働: {h}h | 残業（8h超過分）: +{ot}h", sent: "勤怠を記録しました！", saved: "設定を保存しました！",
+        calc: "実働: {h}h | 残業: +{ot}h", sent: "勤怠を記録しました！", saved: "設定を保存しました！",
         deleted: "日報を削除しました！", confirmDelete: "この日報を削除しますか？", exported: "CSVファイルを出力しました！",
         updHours: "勤務時間を更新しました！", updRole: "権限を更新しました！", dayDetail: "日付の詳細: ", noData: "データがありません。",
         total: "合計", restFmt: "休憩 {m}分", work: "実働: {h}h | 残業: +{o}h", safety: "安全確認",
@@ -985,7 +996,7 @@
         noMembers: "No members yet.", permHint: "Add employee emails and choose a role. Managers can view all timesheets; Admins can edit, delete and manage roles.",
         emailPh: "Employee email (e.g. name@gmail.com)", addMember: "Add", invalidEmail: "Invalid email address.", invalidHours: "Hours must be between 0 and 24.",
         memberAdded: "Member added!", memberRemoved: "Member removed!", confirmRemove: "Remove this member from the list?",
-        calc: "Actual: {h}h | Overtime (>8h): +{ot}h", sent: "Timesheet recorded!", saved: "Settings saved!",
+        calc: "Actual: {h}h | Overtime: +{ot}h", sent: "Timesheet recorded!", saved: "Settings saved!",
         deleted: "Report deleted!", confirmDelete: "Are you sure you want to delete this report?", exported: "CSV exported!",
         updHours: "Hours updated!", updRole: "Role updated!", dayDetail: "Details for: ", noData: "No data.",
         total: "Total", restFmt: "Break {m}m", work: "Work: {h}h | Overtime: +{o}h", safety: "Safety",
