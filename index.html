@@ -76,8 +76,14 @@
     .cal-day.empty { background: transparent; border-color: transparent; cursor: default; }
     .cal-day.today { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
     .cal-num { font-size: 12px; font-weight: 700; }
-    .event-chip { width: 100%; font-size: 10px; padding: 2px 4px; border-radius: 4px; background: var(--primary); color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .event-chip.holiday { background: #d97706; }
+    .event-chip { width: 100%; font-size: 10px; padding: 2px 3px; letter-spacing: -0.2px; border-radius: 4px; background: var(--primary); color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .event-chip.holiday { box-shadow: inset 3px 0 0 #fbbf24; }
+    .person-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+    .sum-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .sum-table th, .sum-table td { padding: 8px 6px; text-align: center; border-bottom: 1px solid var(--border); }
+    .sum-table th:first-child, .sum-table td:first-child { text-align: left; }
+    .sum-table tr.clickable { cursor: pointer; }
+    .sum-table tr.total td { font-weight: 800; border-top: 2px solid var(--border); }
     .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #111827; color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 14px; z-index: 60; display: none; max-width: 90%; text-align: center; }
     .badge { display: inline-block; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 700; text-transform: uppercase; }
     .badge-admin { background: #fee2e2; color: #dc2626; }
@@ -142,6 +148,10 @@
 
     <main class="container">
       <section id="pageReport">
+        <div id="editBanner" class="card hidden" style="display:flex; justify-content:space-between; align-items:center; gap:8px; border-color: var(--primary);">
+          <strong id="editBannerText" style="color: var(--primary);"></strong>
+          <button type="button" class="pill" id="btnCancelEdit" onclick="cancelEdit()">Hủy</button>
+        </div>
         <form id="reportForm" onsubmit="submitReport(event)">
           <div class="card">
             <div>
@@ -218,9 +228,11 @@
             <strong id="calMonthTitle"></strong>
             <button class="pill" onclick="changeMonth(1)">Tháng sau ▶</button>
           </div>
+          <div class="pill-group" id="calPersonBar" style="margin-bottom: 8px;"></div>
           <div class="hint" style="margin-bottom: 8px;">Chạm vào ngày để xem chi tiết.</div>
           <div class="cal-grid" id="calGrid"></div>
         </div>
+        <div class="card" id="monthSummaryCard"></div>
         <div id="dayDetailCard" class="card hidden">
           <strong id="selectedDateTitle"></strong>
           <button type="button" class="pill active" onclick="addReportForSelectedDate()" style="float: right;">+ Bổ sung báo cáo</button>
@@ -234,6 +246,7 @@
             <h3 style="margin: 0;">📋 Bảng chấm công toàn công ty</h3>
             <button type="button" class="btn btn-success btn-sm" id="btnExportCsv" onclick="exportAdminCSV()">📥 Xuất CSV / Excel</button>
           </div>
+          <div id="adminMonthBar" style="display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 10px;"></div>
           <input type="text" id="adminSearch" placeholder="Tìm kiếm theo tên..." onkeyup="renderAdminTable()" style="margin-bottom: 10px;">
           <div id="adminTableContainer" style="overflow-x: auto;"></div>
         </div>
@@ -308,6 +321,7 @@
       theme: lsGet("app_theme") || "light",
       scriptUrl: lsGet("app_script_url") || "",
       clientId: lsGet("app_client_id") || "",
+      calPerson: "", editingId: null, adminMonth: todayStr().slice(0, 7),
       page: "report", weather: "晴", workType: "出勤日", health: "良好"
     };
 
@@ -342,7 +356,7 @@
     function recompute() {
       const docs = JSON.parse(JSON.stringify(state.serverDocs || {}));
       state.outbox.forEach(op => {
-        if (op.action === "upsertReport") {
+        if (op.action === "upsertReport" || op.action === "updateReport") {
           const entry = Object.assign({}, op.entry, { _pending: true });
           let placed = false;
           Object.keys(docs).forEach(uid => {
@@ -350,7 +364,7 @@
             const i = list.findIndex(x => x.id === entry.id);
             if (i >= 0) { list[i] = entry; placed = true; }
           });
-          if (!placed) {
+          if (!placed && op.action === "upsertReport") {
             const d = docs[state.uid] || (docs[state.uid] = { name: state.myName, entries: [] });
             d.entries.push(entry);
           }
@@ -714,11 +728,14 @@
         memo: document.getElementById("fMemo").value.trim() || "特になし"
       };
       // Lưu vào hàng đợi trước (không mất dữ liệu khi mất mạng), rồi mới gửi. Gửi lại không gây trùng vì có id.
-      state.outbox.push({ opId: entry.id, action: "upsertReport", entry: entry });
+      const editing = state.editingId;
+      if (editing) entry.id = editing;
+      state.outbox.push({ opId: editing ? "u" + Date.now().toString(36) : entry.id, action: editing ? "updateReport" : "upsertReport", entry: entry });
       recompute();
       persistLocalState();
+      if (editing) setEditMode(null);
 
-      showToast(t("sent"));
+      showToast(t(editing ? "updated" : "sent"));
       document.getElementById("fTask").value = "";
       document.getElementById("fTools").value = "";
       document.getElementById("fMemo").value = "";
@@ -730,6 +747,52 @@
       if (!isNaN(d)) { state.calYear = d.getFullYear(); state.calMonth = d.getMonth(); }
       switchPage("calendar");
       flushOutbox().then(() => { if (state.outbox.length && !state.demo) showToast(t("queued")); });
+    }
+
+    function setEditMode(id) {
+      state.editingId = id || null;
+      const btn = document.getElementById("btnSubmit");
+      btn.textContent = id ? t("saveChanges") : "Gửi chấm công (送信)";
+      document.getElementById("editBanner").classList.toggle("hidden", !id);
+      if (!id) applyLanguage();
+    }
+    function cancelEdit() {
+      setEditMode(null);
+      ["fTask", "fTools", "fMemo", "fHealthNote"].forEach(i => { document.getElementById(i).value = ""; });
+      checkAllSafety(false);
+      selectHealth("良好");
+      showToast(t("editCancelled"));
+    }
+    function startEdit(uid, id) {
+      const doc = state.docs[uid];
+      const r = doc && (doc.entries || []).find(x => x.id === id);
+      if (!r) return;
+      document.getElementById("fDate").value = r.date;
+      document.getElementById("fSite").value = r.site || "";
+      state.weather = r.weather; state.workType = r.workType;
+      document.getElementById("fStart").value = r.start;
+      document.getElementById("fEnd").value = r.end;
+      const sel = document.getElementById("fBreak");
+      const bv = String(parseInt(r.breakTime, 10) || 0);
+      if (!Array.from(sel.options).some(o => o.value === bv)) {
+        const o = document.createElement("option"); o.value = bv; o.textContent = bv; sel.appendChild(o);
+      }
+      sel.value = bv;
+      document.getElementById("fTask").value = r.task || "";
+      document.getElementById("fTools").value = r.tools && r.tools !== "なし" ? r.tools : "";
+      document.getElementById("fMemo").value = r.memo && r.memo !== "特になし" ? r.memo : "";
+      document.getElementById("fHealthNote").value = r.healthNote || "";
+      checkAllSafety(false);
+      (r.safety || []).forEach(v => {
+        document.querySelectorAll(".safety-cb").forEach(cb => { if (cb.value === v) cb.checked = true; });
+      });
+      selectHealth(r.health === "不良" ? "不良" : "良好");
+      switchPage("report");
+      document.getElementById("editBannerText").textContent = t("editing", { d: r.date, n: r.name || nameOf(uid) });
+      setEditMode(id);
+      document.getElementById("editBannerText").textContent = t("editing", { d: r.date, n: r.name || nameOf(uid) });
+      calculateHours();
+      window.scrollTo(0, 0);
     }
 
     function deleteReport(uid, id) {
@@ -761,7 +824,72 @@
       flushOutbox();
     }
 
+    function personColor(uid) {
+      const ids = Array.from(new Set(Object.keys(state.docs).concat(Object.keys(state.members)))).sort();
+      const i = Math.max(0, ids.indexOf(uid));
+      return "hsl(" + Math.round((i * 137.508) % 360) + ", 62%, 40%)";
+    }
+    function shortName(n) {
+      n = String(n || "").trim();
+      if (!n) return "?";
+      const p = n.split(/\s+/);
+      return (p.length > 1 ? p[p.length - 1] : n).slice(0, 6);
+    }
+    function pad2(n) { return String(n).padStart(2, "0"); }
+    function calReports() {
+      return visibleReports().filter(r => !state.calPerson || r.uid === state.calPerson);
+    }
+    function setCalPerson(uid) { state.calPerson = state.calPerson === uid ? "" : uid; renderCalendar(); }
+    function renderPersonBar() {
+      const bar = document.getElementById("calPersonBar");
+      const ids = Array.from(new Set(visibleReports().map(r => r.uid)));
+      if (!canSeeAll() || ids.length < 2) { bar.innerHTML = ""; state.calPerson = ""; return; }
+      ids.sort((a, b) => nameOf(a).localeCompare(nameOf(b)));
+      bar.innerHTML = `<button type="button" class="pill ${state.calPerson ? "" : "active"}" onclick="setCalPerson('')">${esc(t("allPeople"))}</button>` +
+        ids.map(id => `<button type="button" class="pill ${state.calPerson === id ? "active" : ""}" onclick="setCalPerson('${esc(id)}')"><span class="person-dot" style="background:${personColor(id)}"></span>${esc(nameOf(id))}</button>`).join("");
+    }
+    function monthTotals(prefix) {
+      const by = {};
+      visibleReports().filter(r => r.date.indexOf(prefix) === 0).forEach(r => {
+        const o = by[r.uid] || (by[r.uid] = { uid: r.uid, name: r.name, days: {}, h: 0, ot: 0 });
+        o.days[r.date] = 1; o.h += parseFloat(r.workHours) || 0; o.ot += parseFloat(r.overtime) || 0;
+      });
+      return Object.keys(by).map(k => by[k]).sort((a, b) => a.name.localeCompare(b.name));
+    }
+    function renderMonthSummary() {
+      const prefix = state.calYear + "-" + pad2(state.calMonth + 1);
+      const list = monthTotals(prefix);
+      const tot = list.reduce((a, o) => ({ d: a.d + Object.keys(o.days).length, h: a.h + o.h, ot: a.ot + o.ot }), { d: 0, h: 0, ot: 0 });
+      let html = `<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+        <strong>${esc(t("monthSummary"))} ${state.calYear}/${state.calMonth + 1}</strong>
+        ${canSeeAll() && list.length ? `<button type="button" class="btn btn-success btn-sm" onclick="exportMonthSummary()">${esc(t("exportSummary"))}</button>` : ""}</div>`;
+      if (!list.length) html += `<p class="hint">${t("noData")}</p>`;
+      else {
+        html += `<div style="overflow-x:auto;"><table class="sum-table"><tr><th>${t("emp")}</th><th>${t("daysCol")}</th><th>${t("hours")}</th><th>${t("ot")}</th></tr>`;
+        list.forEach(o => {
+          html += `<tr class="clickable" onclick="setCalPerson('${esc(o.uid)}')"><td><span class="person-dot" style="background:${personColor(o.uid)}"></span>${esc(o.name)}</td><td>${Object.keys(o.days).length}</td><td>${o.h.toFixed(1)}</td><td>${o.ot.toFixed(1)}</td></tr>`;
+        });
+        if (list.length > 1) html += `<tr class="total"><td>${t("total")}</td><td>${tot.d}</td><td>${tot.h.toFixed(1)}</td><td>${tot.ot.toFixed(1)}</td></tr>`;
+        html += `</table></div>`;
+      }
+      document.getElementById("monthSummaryCard").innerHTML = html;
+    }
+    function exportMonthSummary() {
+      const prefix = state.calYear + "-" + pad2(state.calMonth + 1);
+      const lines = [["氏名", "出勤日数", "実働(h)", "残業(h)"].map(csvCell).join(",")];
+      monthTotals(prefix).forEach(o => lines.push([o.name, Object.keys(o.days).length, o.h.toFixed(1), o.ot.toFixed(1)].map(csvCell).join(",")));
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = `sagyo-tong-hop-${prefix}.csv`;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(t("exported"));
+    }
+
     function renderCalendar() {
+      renderPersonBar();
+      renderMonthSummary();
       const y = state.calYear, m = state.calMonth;
       document.getElementById("calMonthTitle").textContent = `${y}/${m + 1}`;
       const daysInMonth = new Date(y, m + 1, 0).getDate();
@@ -769,7 +897,7 @@
       const today = todayStr();
 
       const byDate = {};
-      visibleReports().forEach(r => { (byDate[r.date] = byDate[r.date] || []).push(r); });
+      calReports().forEach(r => { (byDate[r.date] = byDate[r.date] || []).push(r); });
 
       let html = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map(d => `<div class="cal-dow">${d}</div>`).join("");
       for (let i = 0; i < firstDay; i++) html += `<div class="cal-day empty"></div>`;
@@ -777,8 +905,9 @@
         const dStr = `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
         const dayReports = byDate[dStr] || [];
         const totalHours = dayReports.reduce((acc, r) => acc + (parseFloat(r.workHours) || 0), 0);
-        const chips = dayReports.map(r =>
-          `<div class="event-chip ${r.workType === "休日出勤" ? "holiday" : ""}">${weatherIcon(r.weather)} ${esc(r.name)}: ${num1(r.workHours)}h</div>`).join("");
+        const chips = dayReports.slice(0, 3).map(r =>
+          `<div class="event-chip ${r.workType === "休日出勤" ? "holiday" : ""}" style="background:${personColor(r.uid)}">${window.innerWidth < 520 ? "" : esc(shortName(r.name)) + " "}${num1(r.workHours)}${window.innerWidth >= 520 && (parseFloat(r.overtime) || 0) > 0 ? " +" + num1(r.overtime) : ""}</div>`).join("")
+          + (dayReports.length > 3 ? `<div class="hint" style="font-size:10px; margin:0;">+${dayReports.length - 3}</div>` : "");
         html += `
           <div class="cal-day ${dStr === today ? "today" : ""}" onclick="selectDate('${dStr}')">
             <span class="cal-num">${d}</span>
@@ -800,12 +929,12 @@
     function selectDate(dStr) {
       state.selectedDate = dStr;
       document.getElementById("selectedDateTitle").textContent = t("dayDetail") + dStr;
-      const list = visibleReports().filter(r => r.date === dStr);
+      const list = calReports().filter(r => r.date === dStr);
       document.getElementById("dayReportsList").innerHTML = list.length ? list.map(r => `
         <div class="card" style="margin-top:8px;">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
             <div><strong>${esc(r.name)}</strong> - ${esc(r.site)}${r._pending ? ` <span class="hint" title="${esc(t("pendingMark"))}">⏳</span>` : ""}</div>
-            ${canDeleteReport(r) ? `<button type="button" class="btn btn-danger btn-sm" onclick="deleteReport('${esc(r.uid)}','${esc(r.id)}')">${t("del")}</button>` : ""}
+            ${canDeleteReport(r) ? `<div style="display:flex; gap:6px;"><button type="button" class="btn btn-primary btn-sm" onclick="startEdit('${esc(r.uid)}','${esc(r.id)}')">${t("edit")}</button><button type="button" class="btn btn-danger btn-sm" onclick="deleteReport('${esc(r.uid)}','${esc(r.id)}')">${t("del")}</button></div>` : ""}
           </div>
           <div class="hint">${weatherIcon(r.weather)} ${esc(r.weather || "")} | ${esc(r.workType || "")}</div>
           <div class="hint">📋 ${esc(r.task)}${r.tools && r.tools !== "なし" ? " | 🔧 " + esc(r.tools) : ""}</div>
@@ -822,10 +951,23 @@
       const input = document.getElementById("adminSearch");
       const kw = input ? input.value.trim().toLowerCase() : "";
       return visibleReports().filter(r =>
-        r.name.toLowerCase().includes(kw) || (r.site || "").toLowerCase().includes(kw));
+        (!state.adminMonth || r.date.indexOf(state.adminMonth) === 0) &&
+        (r.name.toLowerCase().includes(kw) || (r.site || "").toLowerCase().includes(kw)));
     }
 
+    function shiftAdminMonth(d) {
+      const [y, m] = (state.adminMonth || todayStr().slice(0, 7)).split("-").map(Number);
+      const dt = new Date(y, m - 1 + d, 1);
+      state.adminMonth = dt.getFullYear() + "-" + pad2(dt.getMonth() + 1);
+      renderAdminTable();
+    }
+    function toggleAdminAll() { state.adminMonth = state.adminMonth ? "" : todayStr().slice(0, 7); renderAdminTable(); }
     function renderAdminTable() {
+      document.getElementById("adminMonthBar").innerHTML =
+        `<button type="button" class="pill" onclick="shiftAdminMonth(-1)" ${state.adminMonth ? "" : "disabled"}>◀</button>
+         <strong>${esc(state.adminMonth ? state.adminMonth.replace("-", "/") : t("allTime"))}</strong>
+         <button type="button" class="pill" onclick="shiftAdminMonth(1)" ${state.adminMonth ? "" : "disabled"}>▶</button>
+         <button type="button" class="pill ${state.adminMonth ? "" : "active"}" onclick="toggleAdminAll()">${esc(t("allTime"))}</button>`;
       const rows = getFilteredAdminRows();
       const edit = state.isAdmin;
       let html = `<table style="width:100%; border-collapse:collapse; font-size:13px;">
@@ -847,10 +989,13 @@
             <td style="padding:8px; text-align:center;">${edit ? `<input type="number" step="0.1" min="0" max="24" id="eo_${esc(r.id)}" value="${num1(r.overtime)}" style="width:72px; padding:4px;">` : num1(r.overtime)}</td>
             ${edit ? `<td style="padding:8px; text-align:center; white-space:nowrap;">
                 <button type="button" class="btn btn-primary btn-sm" onclick="saveEdit('${esc(r.uid)}','${esc(r.id)}')">${t("save")}</button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="startEdit('${esc(r.uid)}','${esc(r.id)}')">${t("edit")}</button>
                 <button type="button" class="btn btn-danger btn-sm" onclick="deleteReport('${esc(r.uid)}','${esc(r.id)}')">${t("del")}</button>
               </td>` : ""}
           </tr>`;
       });
+      const sh = rows.reduce((a, r) => a + (parseFloat(r.workHours) || 0), 0), so = rows.reduce((a, r) => a + (parseFloat(r.overtime) || 0), 0);
+      if (rows.length) html += `<tr style="border-top:2px solid var(--border); font-weight:800;"><td style="padding:8px;">${t("total")}</td><td></td><td></td><td style="padding:8px; text-align:center;">${sh.toFixed(1)}</td><td style="padding:8px; text-align:center;">${so.toFixed(1)}</td>${edit ? "<td></td>" : ""}</tr>`;
       html += `</table>`;
       document.getElementById("adminTableContainer").innerHTML = html;
     }
@@ -873,7 +1018,7 @@
       const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = url; a.download = `sagyo-nippo-${todayStr()}.csv`;
+      a.href = url; a.download = `sagyo-nippo-${state.adminMonth || "all"}.csv`;
       document.body.appendChild(a); a.click(); document.body.removeChild(a);
       URL.revokeObjectURL(url);
       showToast(t("exported"));
@@ -983,7 +1128,7 @@
         calc: "Thực tế: {h}h | Tăng ca: +{ot}h", sent: "Đã ghi chấm công!", saved: "Đã lưu cấu hình!",
         deleted: "Đã xóa báo cáo!", confirmDelete: "Bạn có chắc muốn xóa báo cáo này?", exported: "Đã xuất file CSV!",
         updHours: "Đã cập nhật giờ công!", updRole: "Đã cập nhật quyền!", dayDetail: "Chi tiết ngày: ", noData: "Không có dữ liệu.",
-        total: "Tổng", restFmt: "Nghỉ {m}p", work: "Công: {h}h | Tăng ca: +{o}h", safety: "An toàn",
+        edit: "Sửa", updated: "Đã cập nhật báo cáo!", saveChanges: "Lưu thay đổi", editCancelled: "Đã hủy sửa.", editing: "Đang sửa báo cáo ngày {d} ({n})", total: "Tổng", allPeople: "Tất cả", allTime: "Tất cả thời gian", monthSummary: "Tổng hợp tháng", daysCol: "Ngày", exportSummary: "📥 Xuất tổng hợp", restFmt: "Nghỉ {m}p", work: "Công: {h}h | Tăng ca: +{o}h", safety: "An toàn",
         emp: "Nhân viên", date: "Ngày", time: "Giờ", hours: "Công", ot: "Tăng ca", act: "Thao tác", save: "Lưu", del: "Xóa",
         employee: "Nhân viên", manager: "Quản lý", admin: "Admin",
         page_report: "Chấm công hôm nay", page_calendar: "Lịch làm việc", page_admin: "Quản lý chấm công", page_users: "Phân quyền Admin", page_settings: "Cài đặt"
@@ -1002,7 +1147,7 @@
         calc: "実働: {h}h | 残業: +{ot}h", sent: "勤怠を記録しました！", saved: "設定を保存しました！",
         deleted: "日報を削除しました！", confirmDelete: "この日報を削除しますか？", exported: "CSVファイルを出力しました！",
         updHours: "勤務時間を更新しました！", updRole: "権限を更新しました！", dayDetail: "日付の詳細: ", noData: "データがありません。",
-        total: "合計", restFmt: "休憩 {m}分", work: "実働: {h}h | 残業: +{o}h", safety: "安全確認",
+        edit: "編集", updated: "日報を更新しました！", saveChanges: "変更を保存", editCancelled: "編集をキャンセルしました。", editing: "{d}の日報を編集中（{n}）", total: "合計", allPeople: "全員", allTime: "全期間", monthSummary: "月間集計", daysCol: "日数", exportSummary: "📥 集計を出力", restFmt: "休憩 {m}分", work: "実働: {h}h | 残業: +{o}h", safety: "安全確認",
         emp: "従業員", date: "日付", time: "時間", hours: "実働", ot: "残業", act: "操作", save: "保存", del: "削除",
         employee: "従業員", manager: "マネージャー", admin: "管理者",
         page_report: "本日の勤怠", page_calendar: "勤務カレンダー", page_admin: "勤怠管理", page_users: "権限管理", page_settings: "設定"
@@ -1021,7 +1166,7 @@
         calc: "Actual: {h}h | Overtime: +{ot}h", sent: "Timesheet recorded!", saved: "Settings saved!",
         deleted: "Report deleted!", confirmDelete: "Are you sure you want to delete this report?", exported: "CSV exported!",
         updHours: "Hours updated!", updRole: "Role updated!", dayDetail: "Details for: ", noData: "No data.",
-        total: "Total", restFmt: "Break {m}m", work: "Work: {h}h | Overtime: +{o}h", safety: "Safety",
+        edit: "Edit", updated: "Report updated!", saveChanges: "Save changes", editCancelled: "Edit cancelled.", editing: "Editing report of {d} ({n})", total: "Total", allPeople: "Everyone", allTime: "All time", monthSummary: "Monthly summary", daysCol: "Days", exportSummary: "📥 Export summary", restFmt: "Break {m}m", work: "Work: {h}h | Overtime: +{o}h", safety: "Safety",
         emp: "Employee", date: "Date", time: "Time", hours: "Hours", ot: "Overtime", act: "Action", save: "Save", del: "Delete",
         employee: "Employee", manager: "Manager", admin: "Admin",
         page_report: "Today's Timesheet", page_calendar: "Work Calendar", page_admin: "Manage Timesheets", page_users: "Permissions", page_settings: "Settings"
@@ -1080,6 +1225,7 @@
       ["Chọn tất cả", "すべて選択", "Select All"],
       ["ヒヤリハット・明日の予定 (Tùy chọn)", "ヒヤリハット・明日の予定", "Near-miss / Tomorrow's Plan"],
       ["Gửi chấm công (送信)", "送信する", "Submit"],
+      ["Hủy", "キャンセル", "Cancel"],
       ["◀ Tháng trước", "◀ 前月", "◀ Prev Month"],
       ["Tháng sau ▶", "翌月 ▶", "Next Month ▶"],
       ["Chạm vào ngày để xem chi tiết.", "日付をタップすると詳細を表示します。", "Tap a date to see details."],
