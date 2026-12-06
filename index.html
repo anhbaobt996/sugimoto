@@ -173,8 +173,11 @@
               </div>
             </div>
             <div style="margin-top: 10px;">
-              <label class="label" id="lblBreak">Thời gian nghỉ (phút - 休憩時間)</label>
-              <input type="number" id="fBreak" value="120" min="0" max="480" step="1" inputmode="numeric" required oninput="calculateHours()" />
+              <label class="label" id="lblBreak">Thời gian nghỉ (休憩時間)</label>
+              <select id="fBreak" onchange="calculateHours()">
+                <option value="120">2</option><option value="90">1.5</option><option value="60">1</option>
+                <option value="30">0.5</option><option value="0">0</option>
+              </select>
               <div class="hint" id="breakHint">Mặc định 120 phút: nghỉ 30p (10:00), trưa 60p (12:00), nghỉ 30p (15:00).</div>
             </div>
             <div class="hint" id="calcSummary" style="font-weight: 600; color: var(--primary);"></div>
@@ -655,6 +658,21 @@
       if (sched > 0) document.getElementById("fBreak").value = sched;
       calculateHours();
     }
+    const BREAK_NAMES = {
+      vi: { 120: "2 tiếng (chuẩn)", 90: "1.5 tiếng", 60: "1 tiếng", 30: "30 phút", 0: "Không nghỉ", ot: "tăng ca" },
+      ja: { 120: "2時間（標準）", 90: "1.5時間", 60: "1時間", 30: "0.5時間", 0: "なし", ot: "残業" },
+      en: { 120: "2 hours (standard)", 90: "1.5 hours", 60: "1 hour", 30: "30 min", 0: "No break", ot: "OT" }
+    };
+    function refreshBreakLabels(workMin, standard) {
+      const N = BREAK_NAMES[state.lang] || BREAK_NAMES.vi;
+      Array.from(document.getElementById("fBreak").options).forEach(o => {
+        const m = parseInt(o.value, 10);
+        const ot = Math.max(0, workMin - m - standard) / 60;
+        let txt = N[m];
+        if (ot > 0) txt += m === 120 ? "" : state.lang === "ja" ? "（残業" + ot.toFixed(1) + "H）" : " (" + N.ot + " +" + ot.toFixed(1) + "h)";
+        if (o.textContent !== txt) o.textContent = txt;
+      });
+    }
     function calculateHours() {
       const start = document.getElementById("fStart").value;
       const end = document.getElementById("fEnd").value;
@@ -665,6 +683,7 @@
       let workMin = (eH * 60 + eM) - (sH * 60 + sM);
       if (workMin < 0) workMin += 24 * 60;
       const net = Math.max(0, workMin - breakMin);
+      refreshBreakLabels(workMin, Math.min(STANDARD_WORK_MINUTES, workMin - scheduledBreak(sH * 60 + sM, sH * 60 + sM + workMin)));
       const hours = (net / 60).toFixed(1);
       const overtime = (Math.max(0, net - Math.min(STANDARD_WORK_MINUTES, workMin - scheduledBreak(sH * 60 + sM, sH * 60 + sM + workMin))) / 60).toFixed(1);
       document.getElementById("calcSummary").textContent = t("calc", { h: hours, ot: overtime });
@@ -1045,16 +1064,11 @@
       ["Phân loại đi làm (出勤の区分)", "出勤の区分", "Work Type (出勤の区分)"],
       ["Giờ bắt đầu", "作業開始の時刻", "Start Time"],
       ["Giờ kết thúc", "作業終了の時刻", "End Time"],
-      ["Thời gian nghỉ (phút - 休憩時間)", "休憩時間（分）", "Break Time, minutes (休憩時間)"],
+      ["Thời gian nghỉ (休憩時間)", "休憩時間", "Break Time (休憩時間)"],
       ["Mặc định 120 phút: nghỉ 30p (10:00), trưa 60p (12:00), nghỉ 30p (15:00).", "既定120分：休憩30分（10:00）、昼60分（12:00）、休憩30分（15:00）。", "Default 120 min: 30 (10:00), lunch 60 (12:00), 30 (15:00)."],
       ["Sức khỏe (体調)", "体調", "Condition (体調)"],
       ["Ghi chú tình trạng sức khỏe...", "体調不良の内容", "Describe your condition..."],
       ["+ Bổ sung báo cáo", "+ 日報を追加", "+ Add report"],
-      ["Không nghỉ (0 phút)", "休憩なし（0分）", "No break (0 min)"],
-      ["Nghỉ 30 phút", "休憩30分", "30 min break"],
-      ["Nghỉ 1 tiếng (60 phút)", "休憩1時間（60分）", "1 hour break (60 min)"],
-      ["Nghỉ 1.5 tiếng (90 phút)", "休憩1.5時間（90分）", "1.5 hour break (90 min)"],
-      ["Nghỉ 2 tiếng (120 phút)", "休憩2時間（120分）", "2 hour break (120 min)"],
       ["Nội dung công việc hôm nay (今日の作業内容)", "今日の作業内容", "Today's Tasks (今日の作業内容)"],
       ["VD: 足場組立 / Dựng giàn giáo", "例: 足場組立", "e.g. 足場組立 / Scaffolding"],
       ["Máy móc / dụng cụ (使用した機械・工具)", "使用した機械・工具", "Equipment / Tools (使用した機械・工具)"],
