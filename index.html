@@ -672,7 +672,7 @@
       const toMin = id => { const [h, m] = document.getElementById(id).value.split(":").map(Number); return h * 60 + m; };
       const from = toMin("fStart"), to = toMin("fEnd");
       const sched = scheduledBreak(from, to < from ? to + 1440 : to);
-      if (sched > 0) document.getElementById("fBreak").value = sched;
+      document.getElementById("fBreak").value = sched; // kể cả 0: ca ngắn không qua giờ nghỉ thì không trừ nghỉ
       calculateHours();
     }
     const BREAK_NAMES = {
@@ -729,7 +729,15 @@
       };
       // Lưu vào hàng đợi trước (không mất dữ liệu khi mất mạng), rồi mới gửi. Gửi lại không gây trùng vì có id.
       const editing = state.editingId;
-      if (editing) entry.id = editing;
+      if (editing) {
+        entry.id = editing;
+        // Chỉ sửa chữ/công trình (giờ vào-ra-nghỉ không đổi) thì giữ nguyên số giờ đã có (kể cả số Admin chỉnh tay)
+        let orig = null;
+        Object.keys(state.docs).forEach(u => ((state.docs[u] && state.docs[u].entries) || []).forEach(x => { if (x.id === editing) orig = x; }));
+        if (orig && orig.start === entry.start && orig.end === entry.end && Number(orig.breakTime) === Number(entry.breakTime)) {
+          entry.workHours = orig.workHours; entry.overtime = orig.overtime;
+        }
+      }
       state.outbox.push({ opId: editing ? "u" + Date.now().toString(36) : entry.id, action: editing ? "updateReport" : "upsertReport", entry: entry });
       recompute();
       persistLocalState();
@@ -911,7 +919,7 @@
         html += `
           <div class="cal-day ${dStr === today ? "today" : ""}" onclick="selectDate('${dStr}')">
             <span class="cal-num">${d}</span>
-            ${totalHours > 0 ? `<div style="font-size:10px;font-weight:700;">${t("total")}: ${totalHours.toFixed(1)}h</div>` : ""}
+            ${totalHours > 0 ? `<div style="font-size:10px;font-weight:700;">${canSeeAll() ? new Set(dayReports.map(r => r.uid)).size + t("peopleSfx") + " / " : t("total") + ": "}${totalHours.toFixed(1)}h</div>` : ""}
             ${chips}
           </div>`;
       }
@@ -1131,7 +1139,7 @@
         calc: "Thực tế: {h}h | Tăng ca: +{ot}h", sent: "Đã ghi chấm công!", saved: "Đã lưu cấu hình!",
         deleted: "Đã xóa báo cáo!", confirmDelete: "Bạn có chắc muốn xóa báo cáo này?", exported: "Đã xuất file CSV!",
         updHours: "Đã cập nhật giờ công!", updRole: "Đã cập nhật quyền!", dayDetail: "Chi tiết ngày: ", noData: "Không có dữ liệu.",
-        namePh: "Tên hiển thị (vd: Nguyễn Văn A)", nameSaved: "Đã lưu tên!", edit: "Sửa", updated: "Đã cập nhật báo cáo!", saveChanges: "Lưu thay đổi", editCancelled: "Đã hủy sửa.", editing: "Đang sửa báo cáo ngày {d} ({n})", total: "Tổng", allPeople: "Tất cả", allTime: "Tất cả thời gian", monthSummary: "Tổng hợp tháng", daysCol: "Ngày", exportSummary: "📥 Xuất tổng hợp", restFmt: "Nghỉ {m}p", work: "Công: {h}h | Tăng ca: +{o}h", safety: "An toàn",
+        namePh: "Tên hiển thị (vd: Nguyễn Văn A)", nameSaved: "Đã lưu tên!", peopleSfx: " người", edit: "Sửa", updated: "Đã cập nhật báo cáo!", saveChanges: "Lưu thay đổi", editCancelled: "Đã hủy sửa.", editing: "Đang sửa báo cáo ngày {d} ({n})", total: "Tổng", allPeople: "Tất cả", allTime: "Tất cả thời gian", monthSummary: "Tổng hợp tháng", daysCol: "Ngày", exportSummary: "📥 Xuất tổng hợp", restFmt: "Nghỉ {m}p", work: "Công: {h}h | Tăng ca: +{o}h", safety: "An toàn",
         emp: "Nhân viên", date: "Ngày", time: "Giờ", hours: "Công", ot: "Tăng ca", act: "Thao tác", save: "Lưu", del: "Xóa",
         employee: "Nhân viên", manager: "Quản lý", admin: "Admin",
         page_report: "Chấm công hôm nay", page_calendar: "Lịch làm việc", page_admin: "Quản lý chấm công", page_users: "Phân quyền Admin", page_settings: "Cài đặt"
@@ -1150,7 +1158,7 @@
         calc: "実働: {h}h | 残業: +{ot}h", sent: "勤怠を記録しました！", saved: "設定を保存しました！",
         deleted: "日報を削除しました！", confirmDelete: "この日報を削除しますか？", exported: "CSVファイルを出力しました！",
         updHours: "勤務時間を更新しました！", updRole: "権限を更新しました！", dayDetail: "日付の詳細: ", noData: "データがありません。",
-        namePh: "表示名（例: 山田 太郎）", nameSaved: "名前を保存しました！", edit: "編集", updated: "日報を更新しました！", saveChanges: "変更を保存", editCancelled: "編集をキャンセルしました。", editing: "{d}の日報を編集中（{n}）", total: "合計", allPeople: "全員", allTime: "全期間", monthSummary: "月間集計", daysCol: "日数", exportSummary: "📥 集計を出力", restFmt: "休憩 {m}分", work: "実働: {h}h | 残業: +{o}h", safety: "安全確認",
+        namePh: "表示名（例: 山田 太郎）", nameSaved: "名前を保存しました！", peopleSfx: "人", edit: "編集", updated: "日報を更新しました！", saveChanges: "変更を保存", editCancelled: "編集をキャンセルしました。", editing: "{d}の日報を編集中（{n}）", total: "合計", allPeople: "全員", allTime: "全期間", monthSummary: "月間集計", daysCol: "日数", exportSummary: "📥 集計を出力", restFmt: "休憩 {m}分", work: "実働: {h}h | 残業: +{o}h", safety: "安全確認",
         emp: "従業員", date: "日付", time: "時間", hours: "実働", ot: "残業", act: "操作", save: "保存", del: "削除",
         employee: "従業員", manager: "マネージャー", admin: "管理者",
         page_report: "本日の勤怠", page_calendar: "勤務カレンダー", page_admin: "勤怠管理", page_users: "権限管理", page_settings: "設定"
@@ -1169,7 +1177,7 @@
         calc: "Actual: {h}h | Overtime: +{ot}h", sent: "Timesheet recorded!", saved: "Settings saved!",
         deleted: "Report deleted!", confirmDelete: "Are you sure you want to delete this report?", exported: "CSV exported!",
         updHours: "Hours updated!", updRole: "Role updated!", dayDetail: "Details for: ", noData: "No data.",
-        namePh: "Display name (e.g. Taro Yamada)", nameSaved: "Name saved!", edit: "Edit", updated: "Report updated!", saveChanges: "Save changes", editCancelled: "Edit cancelled.", editing: "Editing report of {d} ({n})", total: "Total", allPeople: "Everyone", allTime: "All time", monthSummary: "Monthly summary", daysCol: "Days", exportSummary: "📥 Export summary", restFmt: "Break {m}m", work: "Work: {h}h | Overtime: +{o}h", safety: "Safety",
+        namePh: "Display name (e.g. Taro Yamada)", nameSaved: "Name saved!", peopleSfx: " ppl", edit: "Edit", updated: "Report updated!", saveChanges: "Save changes", editCancelled: "Edit cancelled.", editing: "Editing report of {d} ({n})", total: "Total", allPeople: "Everyone", allTime: "All time", monthSummary: "Monthly summary", daysCol: "Days", exportSummary: "📥 Export summary", restFmt: "Break {m}m", work: "Work: {h}h | Overtime: +{o}h", safety: "Safety",
         emp: "Employee", date: "Date", time: "Time", hours: "Hours", ot: "Overtime", act: "Action", save: "Save", del: "Delete",
         employee: "Employee", manager: "Manager", admin: "Admin",
         page_report: "Today's Timesheet", page_calendar: "Work Calendar", page_admin: "Manage Timesheets", page_users: "Permissions", page_settings: "Settings"
